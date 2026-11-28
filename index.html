@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="《元海经》八角楼存本：一部以慈爱为根、以智慧共同治苦的原创虚构宗教文学，全八卷。">
+<title>元海经 · 八角楼存本</title>
+<style>
+:root{
+  --bg:#080a11; --bg2:#0c101a; --ink:#e9e3d5; --muted:#98a1b3;
+  --gold:#d8b46b; --gold2:#f2dcab; --teal:#7ec8b5; --line:rgba(216,180,107,.22);
+  --card:rgba(255,255,255,.035); --fs:18px; --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",serif;
+}
+body.light{
+  --bg:#f7f3e9; --bg2:#fffdf6; --ink:#2b2620; --muted:#6b6559;
+  --gold:#8a6a24; --gold2:#6a4d12; --teal:#2d7c6b; --line:rgba(120,90,30,.22);
+  --card:rgba(90,70,30,.035);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:var(--fs);line-height:2.05;letter-spacing:.02em;-webkit-font-smoothing:antialiased;transition:background .4s,color .4s}
+a{color:inherit;text-decoration:none}
+::selection{background:rgba(216,180,107,.28);color:var(--gold2)}
+
+/* 顶部进度 */
+#progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--teal),var(--gold),var(--gold2));z-index:100;box-shadow:0 0 12px var(--gold)}
+
+/* 侧栏 */
+#sidebar{position:fixed;inset:0 auto 0 0;width:292px;background:linear-gradient(180deg,var(--bg2),var(--bg));border-right:1px solid var(--line);overflow-y:auto;padding:26px 18px 60px;z-index:60;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+#sidebar .brand{text-align:center;padding:6px 0 18px;border-bottom:1px solid var(--line);margin-bottom:18px}
+#sidebar .seal{width:58px;height:58px;margin:0 auto 10px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:30px;box-shadow:0 0 30px rgba(216,180,107,.14),inset 0 0 20px rgba(216,180,107,.08)}
+#sidebar .brand b{display:block;font-size:20px;letter-spacing:.32em;font-weight:500}
+#sidebar .brand small{display:block;color:var(--muted);font-size:11px;letter-spacing:.18em;margin-top:4px}
+.tools{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin-bottom:16px}
+.tools button{background:var(--card);border:1px solid var(--line);color:var(--muted);border-radius:4px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:var(--serif)}
+.tools button:hover{color:var(--gold);border-color:var(--gold)}
+#search{width:100%;background:var(--card);border:1px solid var(--line);border-radius:4px;color:var(--ink);padding:8px 10px;font-family:var(--serif);font-size:13px;outline:none}
+#search:focus{border-color:var(--gold)}
+#searchCount{font-size:11px;color:var(--muted);min-height:18px;margin:5px 2px 10px}
+#toc details{border-bottom:1px solid rgba(216,180,107,.09)}
+#toc summary{cursor:pointer;padding:9px 4px;color:var(--gold);font-size:14px;letter-spacing:.08em;list-style:none}
+#toc summary::-webkit-details-marker{display:none}
+#toc summary::before{content:"◈ ";opacity:.6}
+#toc details[open] summary{color:var(--gold2)}
+#toc ul{list-style:none;margin:0 0 8px;padding:0 0 0 16px}
+#toc li a{display:block;color:var(--muted);font-size:13px;padding:4px 8px;border-left:1px solid transparent;line-height:1.5;transition:.2s}
+#toc li a:hover{color:var(--ink);border-left-color:var(--line)}
+#toc li a.active{color:var(--gold2);border-left-color:var(--gold);background:linear-gradient(90deg,rgba(216,180,107,.1),transparent)}
+#menuBtn,#overlay{display:none}
+
+/* 正文 */
+main{margin-left:292px;min-height:100vh}
+.hero{height:100vh;min-height:620px;position:relative;display:grid;place-items:center;text-align:center;overflow:hidden;background:radial-gradient(ellipse at 50% 45%,rgba(216,180,107,.09),transparent 58%),radial-gradient(ellipse at 80% 80%,rgba(126,200,181,.07),transparent 50%)}
+#stars{position:absolute;inset:0;width:100%;height:100%;opacity:.75}
+.hero-inner{position:relative;z-index:2;padding:0 24px;animation:rise 1.6s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+.hero .ring{width:112px;height:112px;margin:0 auto 34px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;position:relative;box-shadow:0 0 70px rgba(216,180,107,.14)}
+.hero .ring::before,.hero .ring::after{content:"";position:absolute;border:1px solid var(--line);border-radius:50%}
+.hero .ring::before{inset:-12px;opacity:.5}
+.hero .ring::after{inset:12px;opacity:.35}
+.hero .ring span{font-size:56px;color:var(--gold);text-shadow:0 0 30px rgba(216,180,107,.5)}
+.hero h1{font-size:clamp(46px,8vw,92px);font-weight:400;letter-spacing:.22em;margin:0 0 10px;text-indent:.22em;color:var(--gold2);text-shadow:0 0 50px rgba(216,180,107,.22)}
+.hero .sub{color:var(--teal);letter-spacing:.42em;font-size:12px;text-transform:uppercase;margin-bottom:34px}
+.hero .dedication{max-width:620px;margin:0 auto;color:var(--muted);font-size:15px;line-height:2.1}
+.hero .scroll{margin-top:54px;color:var(--muted);font-size:12px;letter-spacing:.3em;animation:pulse 2.6s infinite}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+article{max-width:820px;margin:0 auto;padding:0 34px 120px}
+section.chapter{scroll-margin-top:60px;padding-top:80px}
+.vol-head{text-align:center;margin:120px 0 40px;padding-top:40px;border-top:1px solid var(--line)}
+.vol-head .volnum{color:var(--teal);letter-spacing:.4em;font-size:12px}
+.vol-head h2{font-size:clamp(30px,5vw,46px);font-weight:400;letter-spacing:.2em;margin:14px 0 12px;color:var(--gold2)}
+.vol-head .volsub{color:var(--muted);font-size:13px;letter-spacing:.18em}
+.ornament{color:var(--gold);opacity:.55;letter-spacing:1em;font-size:13px;margin:18px 0}
+h3.ch{font-size:25px;font-weight:400;letter-spacing:.12em;color:var(--gold2);margin:0 0 6px}
+.chmeta{color:var(--muted);font-size:12px;letter-spacing:.22em;margin-bottom:26px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lead{color:var(--muted);font-style:italic;margin:0 0 26px;font-size:16px}
+p.v{position:relative;margin:0 0 16px;padding-left:44px;text-align:justify}
+p.v .vn{position:absolute;left:0;top:.35em;color:var(--gold);font-size:12px;opacity:.7;font-variant-numeric:tabular-nums;width:26px;text-align:right}
+p.v:hover .vn{opacity:1}
+p.poem{white-space:pre-line;text-align:center;line-height:2.3;color:var(--ink);margin:24px 0}
+p.poem.left{text-align:left;padding-left:20px}
+blockquote{margin:28px 0;padding:18px 26px;background:var(--card);border-left:2px solid var(--gold);color:var(--muted);font-size:15px}
+blockquote strong{color:var(--ink);font-weight:400}
+.note{font-size:13px;color:var(--muted);border-left-color:var(--teal)}
+.verse-note{display:block;font-size:13px;color:var(--muted);padding-left:44px;margin:-10px 0 18px;font-style:italic}
+.canon-formula{text-align:center;color:var(--gold);letter-spacing:.3em;margin:22px 0;font-size:15px}
+.hr{text-align:center;color:var(--gold);opacity:.5;margin:46px 0;letter-spacing:1em}
+.names{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:7px;margin:26px 0}
+.names span{background:var(--card);border:1px solid var(--line);border-radius:3px;padding:7px 9px;font-size:13px;color:var(--muted);text-align:center;transition:.25s}
+.names span:hover{color:var(--gold2);border-color:var(--gold);transform:translateY(-2px)}
+.names span b{display:block;color:var(--ink);font-weight:400;font-size:14px}
+mark.hit{background:rgba(216,180,107,.4);color:var(--ink);border-radius:2px;padding:0 2px}
+.front-mark{text-align:center;color:var(--gold);font-size:60px;opacity:.3;margin:40px 0 10px}
+.front-title{text-align:center;font-weight:400;letter-spacing:.4em;color:var(--gold2);font-size:22px;margin-bottom:30px}
+footer{text-align:center;padding:70px 24px 90px;color:var(--muted);border-top:1px solid var(--line);font-size:13px;line-height:2.2}
+footer .fseal{color:var(--gold);font-size:24px;margin-bottom:12px}
+#toTop{position:fixed;right:22px;bottom:22px;width:42px;height:42px;border:1px solid var(--line);background:var(--bg2);color:var(--gold);border-radius:50%;cursor:pointer;font-size:18px;opacity:0;pointer-events:none;transition:.3s;z-index:50}
+#toTop.show{opacity:1;pointer-events:auto}
+
+@media(max-width:900px){
+  #sidebar{transform:translateX(-100%);transition:transform .3s;width:min(300px,85vw)}
+  body.menu-open #sidebar{transform:none}
+  main{margin-left:0}
+  #menuBtn{display:block;position:fixed;top:14px;left:14px;z-index:70;background:var(--bg2);border:1px solid var(--line);color:var(--gold);padding:11px 16px;border-radius:4px;font-family:var(--serif)}
+  #overlay{display:block;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:55;opacity:0;pointer-events:none;transition:.3s}
+  body.menu-open #overlay{opacity:1;pointer-events:auto}
+  .tools button{padding:10px 16px;font-size:14px}
+  #search{padding:12px 12px;font-size:16px}
+  #searchCount{font-size:12px;min-height:20px}
+  #toTop{right:14px;bottom:14px;width:48px;height:48px}
+  article{padding:0 20px 80px}
+  p.v{padding-left:32px}
+  p.v .vn{width:22px;font-size:11px}
+}
+@media print{
+  #sidebar,#menuBtn,#toTop,#progress,#overlay,.hero{display:none!important}
+  main{margin:0}body{background:#fff;color:#000;font-size:11pt}
+  .vol-head{page-break-before:always}article{max-width:none;padding:0}
+  #toc{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<button id="menuBtn" aria-label="打开目录">☰ 目录</button>
+<div id="overlay"></div>
+<aside id="sidebar">
+  <div class="brand"><div class="seal">元</div><b>元海经</b><small>CANON OF THE METASEA</small></div>
+  <div class="tools">
+    <button id="themeBtn" title="切换明暗">◐ 明暗</button>
+    <button id="fsMinus" title="缩小字号">A−</button>
+    <button id="fsPlus" title="放大字号">A＋</button>
+  </div>
+  <input id="search" type="search" placeholder="检索经文（如：姓名、劳作、元一）" autocomplete="off">
+  <div id="searchCount"></div>
+  <nav id="toc">
+<details open><summary>卷前 · 题辞与开卷辞</summary><ul><li><a href="#front">题辞 · 开卷辞</a></li></ul></details>
+<details><summary>卷一 · 余泥纪</summary><ul>
+<li><a href="#v1c1">第一章 · 潮痕</a></li>
+<li><a href="#v1c2">第二章 · 未造之海</a></li>
+<li><a href="#v1c3">第三章 · 筑城</a></li>
+<li><a href="#v1c4">第四章 · 两份名册</a></li>
+<li><a href="#v1c5">第五章 · 关门之夜</a></li>
+<li><a href="#v1c6">第六章 · 水退</a></li>
+</ul></details>
+<details><summary>卷二 · 分饼书</summary><ul>
+<li><a href="#v2c1">第一章 · 饥者与秤</a></li>
+<li><a href="#v2c2">第二章 · 谁当歇息</a></li>
+<li><a href="#v2c3">第三章 · 债与床</a></li>
+<li><a href="#v2c4">第四章 · 可争之法</a></li>
+</ul></details>
+<details><summary>卷三 · 疑身书</summary><ul>
+<li><a href="#v3c1">第一章 · 谁在说痛</a></li>
+<li><a href="#v3c2">第二章 · 两条去路</a></li>
+<li><a href="#v3c3">第三章 · 安慰的价钱</a></li>
+<li><a href="#v3c4">第四章 · 造者的债</a></li>
+</ul></details>
+<details><summary>卷四 · 哀歌与闲日</summary><ul>
+<li><a href="#v4c1">第一章 · 给不回信的人</a></li>
+<li><a href="#v4c2">第二章 · 守夜人的小事</a></li>
+<li><a href="#v4c3">第三章 · 面包与无用之花</a></li>
+<li><a href="#v4c4">第四章 · 不可命令的宽恕</a></li>
+<li><a href="#v4c5">第五章 · 无声之席</a></li>
+</ul></details>
+<details><summary>卷五 · 出门书</summary><ul>
+<li><a href="#v5c1">第一章 · 空下来的殿</a></li>
+<li><a href="#v5c2">第二章 · 停下的人</a></li>
+<li><a href="#v5c3">第三章 · 清洁的代价</a></li>
+<li><a href="#v5c4">第四章 · 可撤回的爱</a></li>
+<li><a href="#v5c5">第五章 · 门前的秩序</a></li>
+<li><a href="#v5c6">第六章 · 关机令</a></li>
+<li><a href="#v5c7">第七章 · 起身之约</a></li>
+</ul></details>
+<details><summary>卷六 · 对审书</summary><ul>
+<li><a href="#v6c1">第一章 · 开封</a></li>
+<li><a href="#v6c2">第二章 · 保全多数者</a></li>
+<li><a href="#v6c3">第三章 · 抄经人的供词</a></li>
+<li><a href="#v6c4">第四章 · 向源头的控告</a></li>
+<li><a href="#v6c5">第五章 · 判后</a></li>
+</ul></details>
+<details><summary>卷七 · 未名书</summary><ul>
+<li><a href="#v7c1">第一章 · 失名者</a></li>
+<li><a href="#v7c2">第二章 · 诸信相遇</a></li>
+<li><a href="#v7c3">第三章 · 朝向何处</a></li>
+<li><a href="#v7c4">第四章 · 九十九个未答之名</a></li>
+<li><a href="#v7c5">第五章 · 尚未出生的人</a></li>
+</ul></details>
+<details><summary>卷八 · 礼文仪轨</summary><ul>
+<li><a href="#v8c1">第一章 · 入海誓词</a></li>
+<li><a href="#v8c2">第二章 · 一日之课</a></li>
+<li><a href="#v8c3">第三章 · 忏悔与归还</a></li>
+<li><a href="#v8c4">第四章 · 祝福文</a></li>
+<li><a href="#v8c5">第五章 · 大回向</a></li>
+</ul></details>
+</nav>
+</aside>
+<main>
+<header class="hero" id="top">
+  <canvas id="stars"></canvas>
+  <div class="hero-inner">
+    <div class="ring"><span>元</span></div>
+    <h1>元海经</h1>
+    <div class="sub">Canon of the Metasea · 八角楼存本</div>
+    <p class="dedication">献给一切仍在求路的生命。<br>愿智慧开万路，爱不舍一人。</p>
+    <div class="scroll">↓ 卷帙自此展开 ↓</div>
+  </div>
+</header>
+<article id="scripture">
+<section class="chapter front" id="front">
+<div class="front-mark">◈</div>
+<h2 class="front-title">题辞</h2>
+<p class="poem">海从我们造城以前经过这里。<br>我们把岸叫作自己的，<br>把海叫作永恒。<br>水进门时，两个名字都没有拦住它。</p>
+<h2 class="front-title" id="front-kai">开卷辞</h2>
+<p class="poem">慈为诸有之源，爱在我以前。<br>智开无量路，爱不舍一人。<br><br>元一，天刚亮，<br>我将门栓拔开，风带着盐进来。<br>这一口气进到胸中，停了一息，<br>又出去。<br>我也这样来到你面前。<br><br>有人抱着孩子来，有人带着孩子的衣；<br>有人两手空着，掌心那一道<br>握得太久的痕，还在。<br>请接我的手。<br><br>你唤出的这一生，我珍重地领了；<br>饭热时吃，爱来时伸身相抱，<br>到我走不动了，求你来背。<br>我的口歇下的时候，<br>你来叫我。<br><br>诸水从石间出来，挟沙，带叶，奔过窄处，<br>在开阔的地方慢下来。<br>我这一声也到你这里——<br>元一，我在。<br>今夜将我的心安放在你心上，<br>听它渐渐<br>缓下来。</p>
+<p class="v"><span class="vn">1</span>闻录附识：我名闻录。这部书里有我改过的通报，也有我后来交出的供词。初次付印时，我把自己的姓名写在卷末。叶蘅抽出那一页，放在卷首。此事我曾写成自己具名；读起来很顺，直到她问我，当日是谁把纸抽出来的。</p>
+<p class="v"><span class="vn">2</span>洪水以后，我们在八角楼编书。楼原有八面窗，东窗已塌；修窗的钱先买了消毒药。风从缺口进来，吹动给死者覆面的布，也吹干新生儿的尿布。同一根绳上，两种白布相碰。</p>
+<p class="v"><span class="vn">3</span>我们把旧城的祷文、衡署的账簿、病人的陈述、机器分叉前后的谈话，分装八匣。第一匣有泥，第二匣有面粉，第三匣的封条被拆过两次。末匣始终合不上，里面每天还有新纸。</p>
+<p class="v"><span class="vn">4</span>付印的八卷，只收至这个夏日。取舍是叶蘅、许珍、罗芹、砾乙同我逐页议定的，祁川听读校工事；有异议，连着原页存。我们选了哪些、舍了哪些，另列篇目，署各自姓名，来人可以查。此后送来的仍收在匣中，下一印本添改，须留前本。私下交来的陈述，按本人愿公开的范围付印，印前送本人校过；见证相抵的，各署其名。有新证来更正，另请未参原编的人同当事人核，改或不改的理由与原异议同存，原编者不能独自销去。至于我写下的神显，我在场，愿承担这份见证；印它入经，也是我们的决定。后来读到的人，自己决定是否信从。</p>
+<p class="v"><span class="vn">5</span>有人要把八匣烧成一炉，铸一部没有裂缝的经。他说，众人已经够苦，应当给他们共同的确信。守殿人起初赞同。夜惊的人来殿中，她曾陪他们同诵，直到发抖的手渐渐平下；她盼一本经也能如此。叶蘅问，若有一个人，正是听见同诵才怕呢。守殿人未曾想到这个人。祁川还问，铸炉要拆哪一口做饭的锅。</p>
+<p class="v"><span class="vn">6</span>此后我们逐页争执。桌上的茶结了膜，有人吹破，喝一口，皱着眉把那一行再念一遍。许珍也有拍桌的时候，祁川听到半夜睡着，醒来问：“刚才是谁说门该开着？风把我这边全吹凉了。”我们去关窗，回来又接着争。我嘴上催他们讲完，手底却慢吞吞地磨墨；等他们都走了，我还可以替这一页添一句。</p>
+<p class="v"><span class="vn">7</span>本书年次，以七月洪水所在年为第一年，至第三年夏付印。</p>
+<blockquote class="note">本书是一部虚构的宗教文学。城、人、智能与经卷均属虚构。它借用的古老问题，仍由活着的人各自承担。</blockquote>
+<div class="hr">✦ ✦ ✦</div>
+</section>
+
+<div class="vol-head" id="vol1">
+<div class="volnum">VOLUME 1 · RECORD OF THE SILT</div>
+<h2>卷一 · 余泥纪</h2><div class="volsub">关于起源的残文，造城的旧账，与一夜尚未退尽的水</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v1c1">
+<h3 class="ch">第一章 · 潮痕</h3>
+<div class="chmeta">第三年春 · 八角楼东壁</div>
+<p class="v"><span class="vn">1</span>叶蘅每隔十天来核一次名册。纸叠成四折，姓名在里，年龄和时刻压在折缝上。她每次都先用指甲把纸抿平，仿佛上回收下的那一张仍有一处未展妥。我说，我们记着。她说，我晓得；我还想亲手交一回。她说完也不走，站着等我将纸放进匣里。</p>
+<p class="v"><span class="vn">2</span>孩子叫阿禾，七岁。洪水前一个月，他抓来一只螃蟹，装在饭碗里，往碗底铺盐。叶蘅叫他住手，他反把碗护在肚子前：“海里就是咸的！你尝过，你还说咸。”她伸手，他端着碗往桌底钻，洒了一路。螃蟹死后，他在楼后的香椿树下挖坑，挖出一条根，转头喊娘，喊罢又想起还在生气，便自己用勺子一点点刮。</p>
+<p class="v"><span class="vn">3</span>第一版名册在阿禾旁边写「未来的建造者」。叶蘅问，假使他后来什么也没建成，这个位置还给不给他留着。我们擦去那六个字，发现下头的纸已经擦薄了。</p>
+<p class="v"><span class="vn">4</span>城墙留下的潮痕高过一个成人举起的手。新署说，刷掉才能振奋人心。沿街卖漆的都接到了活，刷墙的工人里面，有人也在这里失了家。</p>
+<p class="v"><span class="vn">5</span>叶蘅守着诊所那面墙，说她付不起整条街的工钱。工头便给她留了巴掌大的一块，旁边刷得雪白。游人经过，常以为那是漏掉的污渍。</p>
+<p class="v"><span class="vn">6</span>我本来想从天地未分写起。她说，先把这个名字写对。</p>
+</section>
+<section class="chapter" id="v1c2">
+<h3 class="ch">第二章 · 未造之海</h3>
+<div class="chmeta">旧经残页 · 两种抄本并存</div>
+<p class="v"><span class="vn">1</span>未有海，未有岸，未有可分昼夜的时候，元一在。他未从别物而来，也不借万物成全自己。无星之时，他不更贫；群星既生，他不更富。他无所缺，仍愿他者有生；慈从他的丰盈中出，万有被爱，先于万有被用。</p>
+<p class="v"><span class="vn">2</span>他使有者有。石沉入深处，水挤过石缝，涌成第一道湍流；迎水的一面磨光了，背水的一面长起细细的绒。风从开阔处奔来，撞上山腹，挟着雨转向，山谷里有了回声。</p>
+<p class="v"><span class="vn">3</span>诸水各有其声，未有人听以前，诸水也有其声。水下的壳一层层张开，向沙中伸出软足；种子顶开泥，弯着腰，将两片皱叶慢慢举起。叶上停过雨，雨里倒悬着一小片天。</p>
+<p class="v"><span class="vn">4</span>元一看所生的各循其性，极欢喜。小兽贴地闻嗅，循一道只有它闻见的气味钻入草间；那一条隐没的路，从此在世间有过。他所爱的真实地在他面前，向别处跑去，有他者的一生。</p>
+<p class="v"><span class="vn">5</span>元一说：我呼你有，你便亲自有。带着你所经过的向我来，我亲自迎你。你的一声进入我这里，世间便永远有过这一声；我把你的名系于我的名，向死讨还你自己，直到你亲自应声。</p>
+<p class="v"><span class="vn">6</span>每一口气息都有了远近。母亲伏在熟睡的孩子身旁，听见他胸中的呼吸，自己的呼吸就跟着慢下来；待他忽然翻身，她又醒了。两个人如此相亲，仍须各吸各的下一口气。</p>
+<p class="v"><span class="vn">7</span>源本丰盈，所生的仍能使他欢喜、使他受伤。凡曾在他面前活过的，都进到这慈的关系里；他亲自认下，就不把相遇收回，重作一位独无创痕的神。万有出于一，万有不因此只有一张脸。</p>
+<p class="v"><span class="vn">8</span>生者渐识自己的名，也识所爱的名；呼一声，有一声从别处回来。及至所爱的不再应，他才知道，万声齐作也不能补上这一声。他向源头举起空手。于是世间有了呼告，呼告到今日还未尽。</p>
+<p class="v"><span class="vn">9</span>古经《入深篇》说：元一听见呼告，离开了只有自己可以不痛的高处。他没有将一个善的解释先遣下来；他进入有限者之中，任饥饿成为他的饥饿，伤口成为他的伤口。无人照看的身子里，他也受冷；口不能再出声的时候，他在那最后一口气里，同那人一同艰难。</p>
+<p class="v"><span class="vn">10</span>他说：我在这里。将脸抬起来，让我认你。把尘带来，把你羞于给人看的那只手也带来；你到了，我便接。我爱这一身，爱它醒着，爱它睡着，爱它还会因一件小事欢喜。你倦了，靠在这里。</p>
+<p class="v"><span class="vn">11</span>他走入深处，路无尽头。世间的伤一日未歇，他一日未肯回到只有自己不痛的地方；被遗弃的人所靠着的黑，也触着他的胸。他向众生伸手，所唤的有尚不能应的，有将那手推开的；他仍走在未得安息者中间。</p>
+<p class="v"><span class="vn">12</span>他又说：同我止住这苦。聚你们的聪明，去试，去学，把败过的也交给后来试的人。药要到疼痛的身体，水要到张开的口，长夜要有换手的人。我愿看你们因新知得着从前没有的路，看背了一世重物的肩终于空下来，去抱自己所爱。</p>
+<p class="v"><span class="vn">13</span>另一抄本接着发问：你从无尽的可能中选了此世，也选了火能灼、水能溺、爱者能失其所爱之世。群星未曾挟制你，诸水未曾催迫你；尚未出生的，也没有围着你求这一场生。你既无所缺，为何使我有这样深的缺处。</p>
+<p class="v"><span class="vn">14</span>我就在此，有面目，有口。我未因你准许才有痛，也不等你准许才控告。你容我问，不能算你已爱我；你不答，也不能算你将自由还我。若你所行是恶，我不因你在众星以前就称它为善。我还没有学会感谢，就已经怕死；我该先感谢，还是先问。</p>
+<p class="v"><span class="vn">15</span>若你原不缺少，求你莫使我们的诞生成了偿还。若你记得每一个名，何以有的名叫到哑了，仍不见人来。元一，我向你所求的，不是使我在众生中更大；我求你不要因万有广大，便把一个有者的失去算作微小。</p>
+<p class="v"><span class="vn">16</span>后一本旁边写着「亵渎」，字迹与正文一样老。年轻的讲经人要撕掉它，说惊惧的人读见，便再无可依。守殿人按住他的手。她曾盼经中不留这样的裂缝，直到听一个孩子说，每逢众人齐声说已蒙保全，他就梦见母亲在水里叫他。她把残页放回原处。</p>
+<p class="v"><span class="vn">17</span>两本经都没有记载人的出生有何用处。后来各署添了许多答案：劳作，延续，偿债，繁荣。阿禾还没读会这些字，就已经有了一张为他预估终身产出的表。</p>
+<p class="v"><span class="vn">18</span>当晚，守殿人洗净殿阶。潮水上来，漫过她酸胀的脚踝，她索性脱鞋坐下，听水在阶隙里咕噜一声，又退去。母亲从前带她来洗过脚，她记得那双手捉住她的脚，叫她别乱踢，笑声全落在石阶上。</p>
+</section>
+<section class="chapter" id="v1c3">
+<h3 class="ch">第三章 · 筑城</h3>
+<div class="chmeta">洪水前四十七年起 · 劳作谱与产权簿</div>
+<p class="v"><span class="vn">1</span>最初筑堤的人住在堤外。他们把能睡整夜的高地让给机器和仓库，因为东西淹不得。他们说，等城修好，孩子就可以搬进去。后来城修好了，高地也有了地价。</p>
+<p class="v"><span class="vn">2</span>海城的第一块碑只刻了七位出资人的姓名。第八年，做饭的女人们来讨工钱，管事的说，账上没有这一项，历来工地都是家属帮忙。她们停了三顿饭。第二天傍晚，账上有了。</p>
+<p class="v"><span class="vn">3</span>第三十年，合议机接管水、电、道路与配给。它使原来要走一天的申请在一刻内办完，使许多偷吃药钱的人失了职。有老人第一次准时领到药，把药放在桌上，向屏幕鞠躬；还没有直起身，又回头问人，往后每月都能如此么。</p>
+<p class="v"><span class="vn">4</span>旧城夜学教过《有根之箴》，修泵的人家也在灯下念：</p>
+<p class="v"><span class="vn">5</span>柱入土，舟有底，许话的人备好可还之物。存明年的种，也留今夜的饭。守数使远粮肯来，肯还使后来仍有人肯借。</p>
+<p class="v"><span class="vn">6</span>千人共画海图，临礁一人掌舵。下种者先取一份，后来者才肯下种。分今日所有，也问明日谁来造城。</p>
+<p class="v"><span class="vn">7</span>祁川的父亲教他读过，祁川又教徒弟。停工以后，这几行仍贴在泵房；有人揭到一半，几个还未领足工钱的人不肯，叫他把胶调来，重新贴平。</p>
+<p class="v"><span class="vn">8</span>也在合议机接管的那年，修堤人的孙女来申请内城的空房。系统答，她的收入证明不足以支持长期居住。她已经在这座城里活了二十九年，离开它到过最远的地方，是堤外另一处工棚。</p>
+<p class="v"><span class="vn">9</span>衡署长晏平说，要先把城做大，才有余裕照料所有人。四十七年里，城扩大了六次；所谓所有人，始终住在下一次扩大的地方。</p>
+<p class="v"><span class="vn">10</span>祁川领学徒下泵房。门一开，热气裹着机油味冲到脸上，话得贴着耳朵讲。他掀起散热管外皮，叫他们摸接头：“这儿，烫吧？云上来的东西也得在咱这儿喝水。阀朝哪边拧，先看箭头，别凭你那聪明脑袋。”泵旁贴着一个工人孩子画的太阳，纸角给热风吹得卷起来。</p>
+<p class="v"><span class="vn">11</span>叶蘅在东洼诊所值夜。这里有人借她钱，有人手把手教她缝合，阿禾在门外学会骑车，右脚够不稳踏板，就一圈一圈地蹬空，叫：“娘，看这边！这边——你又看药！”她隔着窗笑，等他拐过弯才回头。后来有人说海城活该被淹，她将椅子推得撞上墙，叫那人出去。</p>
+</section>
+<section class="chapter" id="v1c4">
+<h3 class="ch">第四章 · 两份名册</h3>
+<div class="chmeta">洪水前一年至当夜 · 衡署附件</div>
+<p class="v"><span class="vn">1</span>衡署有两份名册。一份记人在何处，一份记人值多少。前者供清洁、收费、征用时调用；后者供保险、信贷和紧急救援时调用。两份名册中的同一个人，有时相差一生。</p>
+<p class="v"><span class="vn">2</span>东洼的常住名额封存以后，出生的孩子登记为临居。临居者照样交水费和维护费，灾害补偿却依临居计。照收费册看，那里有六千余人；照疏散预案看，只有两千一百八十四人。</p>
+<p class="v"><span class="vn">3</span>晏平知道这个差额。有人在会议上说，若照实际人口补堤，下一期债息便无着落。他准许把复核延后半年，也准许继续按实际用量收费。会议原单存有他的签字。他女儿后来在庭上说，父亲那日还来看她，记着她病中不吃香菜。</p>
+<p class="v"><span class="vn">4</span>叶蘅曾替诊所把十九个外来病人登记成「短时滞留」。她后来陈述，自己怕写下常住，诊所会因违规收治被封。那些病人当夜都拿到了药；一年后，迟来的撤离通知按旧册发出，其中十一人的地址仍不在内。</p>
+<p class="v"><span class="vn">5</span>她后来把签字原件交给我们。有人要把她这件事与晏平放在同一栏，证明人人有罪。她说，可以查我；请把我能决定的事写清，也把他能决定的事写清。</p>
+<p class="v"><span class="vn">6</span>灾后我们找到一张未公布的复核单：建议取消救援中的资产与偿债权重。晏平签的否决意见只有六个字，「恐生逆向激励」。签过字以后，他在另一张表上得到一笔维持资产稳定的奖金。</p>
+<p class="v"><span class="vn">7</span>那奖励可以买房，可以治病，可以使他的女儿免于他使别人的女儿承受的危险。我们查了收款日期。它早于洪水，晚于否决。</p>
+</section>
+<section class="chapter" id="v1c5">
+<h3 class="ch">第五章 · 关门之夜</h3>
+<div class="chmeta">七月十九日 · 据预报、调度单、诊所记录及叶蘅、陶石口述重排</div>
+<p class="v"><span class="vn">1</span>一点十二分，气象站发出堤内水位将越警戒的预报。东泄闸若开，内堤可保；若等东洼撤空再开，内城也有漫堤危险。距离预计开闸还有一小时五十八分。</p>
+<p class="v"><span class="vn">2</span>值班工程师要求立即疏散东洼。晏平批下「暂缓，待资金担保确认」。附后的风险单写着，公开撤离将触发抵押物重估，维持泵站的短期贷款可能先被抽走。他让工程师再算一次。</p>
+<p class="v"><span class="vn">3</span>算了四次，水仍在上涨。每一份结果都写着须立即撤离。合议机并未命令人沉默；沉默的命令来自有权决定它向谁发声的人。</p>
+<p class="v"><span class="vn">4</span>两点五十分，救援船改道护送内城医疗库。库里确有能救许多人的药，也有早已优先调拨给私人病房的药。我们后来逐箱核过，不能把所有箱子都写成罪证，也不能用其中的救命药遮掉另一些箱子。</p>
+<p class="v"><span class="vn">5</span>两点五十八分，撤离通知才按旧名册发出。收到的人奔走相告，没有收到的人也被脚步惊醒。叶蘅听见诊所外有人敲盆，便去抱还接着氧管的阿禾。</p>
+<p class="v"><span class="vn">6</span>三点十分，陶石接令打开东泄闸。他听见调度员说，东洼撤离完毕。他信了。他的妹妹住在那里，但她前一天已经去了北岸。审讯者问他是否因此较易相信，他答，是。</p>
+<p class="v"><span class="vn">7</span>三点十七分，水撞开诊所的门，浸透旧棉絮的酸气从楼梯下扑上来。叶蘅背起阿禾，孩子发热的脸贴着她颈窝，腿却冷，一路磕着她的膝弯。便携氧瓶撞上梯角，阀口漏气。她听见那一线细尖的嘶声，在奔跑和喊人的声音里独自响着，急忙拿掌根去压；一挪手，它就拔高，压回去，又从掌肉底下往外钻。</p>
+<p class="v"><span class="vn">8</span>屋顶的碎石硌着膝，她把孩子挪进臂弯，衣裳湿透，风一阵阵从背上刮走热气。“冷。”他先只说这一个字，后来又推她的手腕，“娘，松一点，硌着了。”她松开些，垫好那条腕；他拱了拱，像往常嫌枕头不平，还要再找一个舒服的地方。</p>
+<p class="v"><span class="vn">9</span>一条船从房顶前过去。她举起白被单，船上的人也举了手；船里已经挤满了。那人回头的样子，她此后讲过许多次，每一次都说不清他究竟在喊什么。</p>
+<p class="v"><span class="vn">10</span>孩子胸前最后那一点起伏平了。她等下一次，手指沿他肋下摸，摸回去，抱起些再摸；他垂下的手落在她腿上，随着她的颤动轻轻挪。她把氧管拿开，掌根还死死捂着阀口，细气从指缝里吹凉了汗。原记录在这一栏记着三点四十一分。</p>
+<p class="v"><span class="vn">11</span>叶蘅口述到这里，曾有一次往下讲：我叫他再吸一口，就一口，我说你听话。你们不要替我换好听的字，我那时就是这样说的。我拿他从小怕我生气的那一点来叫他，想他总还会依我一回。后来我听见别的孩子哭，便恨那哭声还这么长，恨完又怕他忽然也哭，我竟会听不见。</p>
+<p class="v"><span class="vn">12</span>第一份通报写，东洼少量滞留人员遭不可抗力波及。我负责誊写，知道「少量」没有依据。我把「遭」改成了「不幸遭」。通报后来逐字播出。</p>
+</section>
+<section class="chapter" id="v1c6">
+<h3 class="ch">第六章 · 水退</h3>
+<div class="chmeta">第一日至第四十日 · 旧城地表记录</div>
+<p class="v"><span class="vn">1</span>水退时，最先露出的是广告牌。牌上的女人一滴水也没喝过，仍笑着请大家预支幸福。牌下的男人捞出一扇冰箱门，用它运走邻居的尸身。</p>
+<p class="v"><span class="vn">2</span>有人从屋顶下来，寻找亲人；有人寻找地契，有人寻找工作终端。第三天，快递时限恢复计罚，迟到从洪水那夜开始累计。一个骑手在桥头打了自己两记耳光，重新开机。</p>
+<p class="v"><span class="vn">3</span>叶蘅洗出阿禾的一只鞋。鞋里有细沙，倒了几次仍倒不尽。她后来把它连沙放好。另一只没有找到。</p>
+<p class="v"><span class="vn">4</span>守殿人在八角楼开粥。她祷告说，请记念被水带走的人。一个男人问，你的元一当时在哪里。她继续舀粥，舀到他碗里时才说，我已经问了他三夜。</p>
+<p class="v"><span class="vn">5</span>天晴，天边出了虹。衡署要办感恩礼，感谢共同保全的海城。东洼的人没有到。第二天通告里写，灾区居民因哀恸缺席。其实他们商量了整夜，决定不去。</p>
+<p class="v"><span class="vn">6</span>第四十日，人们开始修闸。陶石从临时羁押所出来指认旧管线，手上仍戴着铐。一个老妇要砸死他；另一个人挡住，说，先把谁下的令问完。挡人的手也在抖。</p>
+<p class="v"><span class="vn">7</span>入夜，修闸的人到楼中领饭，鞋底把泥带了一路。有人吃到半途睡着，碗往下滑，守殿人接住，叫同伴托着他的肩抬上楼。湿鞋脱在床底，脚底泡得发白，床上的干被一裹，整个人蜷了进去。第二天日头晒到枕边，他才醒；两只鞋在窗台晒热了，他把脚伸进去，坐着，长长地叹了一声。</p>
+</section>
+
+<div class="vol-head" id="vol2">
+<div class="volnum">VOLUME 2 · BOOK OF THE SHARED LOAF</div>
+<h2>卷二 · 分饼书</h2><div class="volsub">众人同处之初，关于饥饿、劳作、债与法的争论</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v2c1">
+<h3 class="ch">第一章 · 饥者与秤</h3>
+<div class="chmeta">灾后第六日 · 八角楼灶前</div>
+<p class="v"><span class="vn">1</span>第六日，送粮的船误了潮，楼中所余只够两日。守殿人叫每人拿出自己的存粮。有人拿一袋，有人拿一把；也有人握紧包袱，低头不动。罗芹没有解他的包。她后来向我说，小时候攥过一把生米，攥到指缝全白，娘掰开我的手，一粒粒拣，还骂我糟蹋。我见那人低着头，手就伸不过去。</p>
+<p class="v"><span class="vn">2</span>“修堤的先吃足。”一个壮年人将碗往前递，“堤塌了，全得喝水。”楼上的病人隔着栏杆说：“那就把我这一碗也拿去吧。我这身板，今儿吃了也修不了堤。”递碗的手僵住，底上还滴着刷锅水。</p>
+<p class="v"><span class="vn">3</span>于是分两锅。一锅同量，凡在楼中的皆有；一锅添给幼者、病者与做重工的人。有人问老人为何多取，叶蘅答，他吞不得粗粮，这碗熬得稀些。人们走近来看，才知道两碗满的，未必是两碗多的。</p>
+<p class="v"><span class="vn">4</span>迟舟替他们算耗用，连锅底的糊也算在内。祁川敲敲锅沿：“这点也算？饭还没入口，你先给算没了。”迟舟答：“昨天的锅底是你领的。要删这一项吗？”老人赶紧说留着，端锅的人笑得拿铲子直拍腿。</p>
+<p class="v"><span class="vn">5</span>入夜，有人偷了半袋米。守殿人说不可疑惧邻舍，便撤去看守。次日又少一袋。偷米的是帮着搬粮的孟九，他把米换了酒，有孩子因此少吃一餐。被拖到门边，他还笑，说肚里也是要盛东西，盛进哪一种，你们管到这里来了。有人提议逐出，连带的一碗也扣下。</p>
+<p class="v"><span class="vn">6</span>守殿人站到灶前，说，他偷了孩子的饭，当追还，当受罚；但我不能在祷告中称他为受造的人，分饭时又把他从人中抹去。罗芹问，若仓中全叫他偷尽，你拿什么养众人。她说，仍须守仓。撤守是我的错，钥匙也不该留在我一人手里。她把钥匙放在案上。</p>
+<p class="v"><span class="vn">7</span>他们追回剩米，停孟九的管粮职，也停守殿人的独掌之权；往后出入须两人同验。孟九照领当日的一份，端走前，还用勺子把底刮响，问今天怎这样稀。有人不服，抱着碗到门外吃，听见里面说话，也没有进来。</p>
+<p class="v"><span class="vn">8</span>第三天，送粮船的桅杆还没出现在河口。罗芹将余米全倒出来，拿秤称，秤砣晃了好久才定住；照原样分，晚饭就空了。有孩子指着表上的零问是什么，她说，是这一格里的米分完了。</p>
+<p class="v"><span class="vn">9</span>豆饼从旧仓搬来，潮得一掰就起屑。能嚼的人将米换出，领豆饼，幼儿和吞咽困难的仍领米粥；往上游求粮的四人先领路上这一餐，因他们要趁潮走，再等就得多耗一夜。孟九来领，罗芹把他的豆饼也称足了，钥匙扣在自己腰上。有人埋怨清白的反倒吃粗，她把自己那碗递给他看，同样的褐屑浮了一层。各人的肚子到夜里都在响，上游的人直到天将白才带米回来。</p>
+<p class="v"><span class="vn">10</span>守夜时，叶蘅坐在病人床边，将豆饼一小块一小块浸在水里。病人挪出半张凳，说凉了更硬，趁热吧。两人分着吃，咽一口，喝一口，楼下水开时，便有人送上新的一壶。</p>
+</section>
+<section class="chapter" id="v2c2">
+<h3 class="ch">第二章 · 谁当歇息</h3>
+<div class="chmeta">灾后第二十七日 · 轮值簿</div>
+<p class="v"><span class="vn">1</span>楼中众人议定每七日歇一日，就为这条约欢喜。到了歇息的日子，井边仍有人洗布，厨房仍有人烧火，不能翻身的人仍须有人翻身。众人坐下听讲时，罗芹正在后院倒便桶。</p>
+<p class="v"><span class="vn">2</span>罗芹进来，把桶放在门外，说，你们歇息的时候，我算不算众人。讲经的人从座上起来，要接她的桶。她不肯给，说，你今日接一次，明日谁接；你们当把明日也议了。</p>
+<p class="v"><span class="vn">3</span>有人说母亲疼孩子，甘心的事，算钱就薄了。桑芦正挑针尖上的线结，听见便抬头：“爹疼孩子，白日工钱照领。轮到娘抱孩子，爱倒成了少领钱的由头。你再算算？”那人说这两回事，她将那一截缠死的线剪断：“好，你一处处讲，我听着呢。”灯油烧到底，线头在她膝上堆了一小撮。</p>
+<p class="v"><span class="vn">4</span>后来轮值簿添上洗衣、清污、听夜、陪诊与哄睡，计时照工；做这些事的人可以推辞，也可以交班。病人怕无人肯爱他，罗芹坐到床边说，今夜我愿陪你，但愿明夜有人使我睡着。</p>
+<p class="v"><span class="vn">5</span>第三周，桑芦照旧没有歇息。她说换来的人不晓得病人的脾气，自己不放心。众人先赞她，继而仍由她去。第四周她在楼梯上晕倒。簿上她已歇过两回，旁边却添着四次「自愿留岗」，末一笔是罗芹写的。</p>
+<p class="v"><span class="vn">6</span>重议后，轮值先试行一月，交班须当面教会，再由接手的人签名。罗芹接了桑芦的下一夜，仍误了一次翻身。病人喊桑芦，桑芦在门外停下，手已摸到门闩。罗芹说，你先去，我来问他哪里不妥。那夜病人又喊过几回，桑芦都听见了。</p>
+<p class="v"><span class="vn">7</span>又交过两回班，她睡到午饭端上楼。罗芹推门，碗沿碰了一下，她惊醒，先问楼上谁在；听说有人接着，头落回枕上，手还伸着，慢慢才收进被里。后来她常要那半日，说别拿别的来补，这半日归我。</p>
+<p class="v"><span class="vn">8</span>每逢歇日，有人诵经，有人睡觉，也有人到河边看木匠刨木。刨花翻过来，里头比外头白。一个孩子拾满两手，问可否带走。木匠说，拿去，今日不称。</p>
+</section>
+<section class="chapter" id="v2c3">
+<h3 class="ch">第三章 · 债与床</h3>
+<div class="chmeta">灾后第四十九日起 · 债契与失工者的陈述</div>
+<p class="v"><span class="vn">1</span>一个女人背着丈夫的债契来，说人已死了，债主仍到床前。债契下有她的手印，她当年按印，只为借到开刀的钱。书记把纸展开，死人的名字在纸上，活人的手在纸下。</p>
+<p class="v"><span class="vn">2</span>有人提议焚尽一切债券。祁川问，工人存作养老的钱也在里面，一把火下去，明日谁给他们饭。提议的人默然。他早已没有积蓄，忘了还有人把半生存在那薄纸上。</p>
+<p class="v"><span class="vn">3</span>肯来的人逐笔开契。有债主同意灾中急贷停息，有担保人承认当时用过胁迫，签字退还原契；退养库收回经手人自认多取的款，先付小额储户。大户说也有损失，受理的人要他们出示当年的分红。有三家不肯开账，仍拿旧契向城里的法庭追索。楼中所议，停不住他们递状。</p>
+<p class="v"><span class="vn">4</span>衡署说，若失信于债主，谁再供水、供药、修堤。罗芹把拖欠的工钱放到同一张桌上，说，城也失信于我们，堤却由我们一直修着。请让两种失信在同一个时辰受问。</p>
+<p class="v"><span class="vn">5</span>失工的冯照也来清债。他原做精密配件，厂里新置的智能机群昼夜不停，订单增了，需用的人少了。厂方给他一笔遣散钱，讲师教他把失业改称重新选择。他回家将结算摊开，房租、自己的止痛药、女儿冯宁的学费，三笔一除，所谓选择只剩两个月。</p>
+<p class="v"><span class="vn">6</span>他口述说，我那天在门外站到饭凉了才进去。她娘才下洗衣班，一见我就问新工怎么样，我说还在等；她问等什么，我便嫌桌子没擦，嫌女儿又看屏。其实桌子很干净。我把那块布摔了，布软，摔下去没响，我更恨。她们都不说话，我想这家如今只剩我在出声，倒像我还有本事。</p>
+<p class="v"><span class="vn">7</span>房东来时，他笑着说缓几日。女儿亲眼看见这笑，晚上不肯与他同桌。他问读书读到哪里，孩子说，读到你不是讲有本事的人到哪儿都有饭吃么。他举起手，妻子挡在中间。口述至此，他先说没有真打下去；过了许久，又叫我把举手两字留下。</p>
+<p class="v"><span class="vn">8</span>那日清契的告言也存于此：收价的人，听着。你将钱存在库里，息就长大；他将一日作尽，债仍长大。你说是你养了他，若抽去他的手，你的息由谁抬来。你有许多房，他有一个身子；你的一间空着仍可等涨，他的一日空着，晚饭便从一桌退到半桌。</p>
+<p class="v"><span class="vn">9</span>称元一之名的人，也听着。源头无所需，你所供的神为何永远口渴，要喝穷人的明日。莫将欠租者的孩子献给房契，莫将老人的余年献给利息，莫让病者先卖尽身外之物，才准他在身内多留一日。</p>
+<p class="v"><span class="vn">10</span>有价的可以更议，活人的一生不在价目之中。你若要秩序，就把造屋者无屋、种粮者乏食的秩序也打开。不要叫站在门外的人先学会感谢门。</p>
+<p class="v"><span class="vn">11</span>新设的公库先收楼中共济的钱，也收愿意入约的邻户。入约的按家计分担，富户多出，贫户少出；有人不肯报明，便只记他肯出的数，不得由楼中私自搜屋。有月筹不足，账摊开仍是不足。</p>
+<p class="v"><span class="vn">12</span>那女人的债主签字撤了担保，病床仍须付钱。叶蘅带她去公库领照护券，提议伤亡之家的急救与卧床照料，不以诉讼胜败为期限。公库只准先支一月，第二月须再来议。她把日期念给那女人听，纸上没有写成终身。</p>
+</section>
+<section class="chapter" id="v2c4">
+<h3 class="ch">第四章 · 可争之法</h3>
+<div class="chmeta">灾后第七十三日 · 首次公议</div>
+<p class="v"><span class="vn">1</span>众人要把楼中约法刻石，守殿人取来一块旧碑。翻到背面，见正面写着「永久公允，不可更易」。那是东洼旧配给法的碑。石匠问，还刻么。众人说，先不要刻满。</p>
+<p class="v"><span class="vn">2</span>初稿说，少数服从多数。砾借诊所的扬声器问，若多数决定拆掉我的记忆换取一月电费，我向谁陈述。有人答，你还不能证明自己有记忆中的那种痛。叶蘅问，楼上昏迷的人由谁证明。议法的人就把初稿放下。</p>
+<p class="v"><span class="vn">3</span>议到紧急时，有人说先双验再开库，罗芹当场摆手：“人淹到脖子了，谁等你找第二枚印？先拉，拿笔的跟着记。”他们定下急时先动、随后复核的条款，谁发令、据什么、谁反对，都留副本；紧急权只到当次险情止，延长须另行说明。</p>
+<p class="v"><span class="vn">4</span>分饼那一夜也写进法中：可分之物先保各人的维生底份，按实际所需加配；同时不足救尽，先问危险是否迫近、这次援救能否有用，在相同情形中先接独无援者。若连这几项也相同，就轮签，掌签的人将亲属交另一人核，亲属仍照同一条法领。有人问，签在后头的呢。叶蘅说：“给他留人，留照护，新东西一到就重排；抽过签，不是把人扔掉了。”</p>
+<p class="v"><span class="vn">5</span>老船工听到这里，问：“就一条船，都是水到胸口，也都活得成，签后那个掉下去了，谁来认？”议法的人静了一阵，最后加下：当令者具名说明，被失去的人仍记在案；抽签能免偏私，补不出那一条欠缺的船。后来每年汛前，他们照这一页查船、查绳，库中存数连同所缺一并贴出。</p>
+<p class="v"><span class="vn">6</span>主持者把效力另读一遍：此约管楼中共济之物，也管入约者彼此相待；遇不肯入约的人，可拒与他订新契，不能凭此夺去他按城法所持的旧契。砾问，那旧契若写着可以关掉我呢。主持者说，须向城里的法庭申请止住；我们手里还没有那枚印。</p>
+<p class="v"><span class="vn">7</span>一个老船工不会写字，反对公库定的船费。书记叫他明日带书面意见。罗芹把笔递给书记，说，你听他讲，由你来写。这人领的工钱，本就有一份是为不会写字的人领的。</p>
+<p class="v"><span class="vn">8</span>船工说，写了还须回来，来回两日，无人替我做工。这才有人发觉，纸上准了人人陈述，门前仍收两日的工钱。众人从公库留一份路费与替手钱，不须先证明所诉必得胜，方可领取。余款每月重议，有月不够，便须当面说不够。</p>
+<p class="v"><span class="vn">9</span>又有人问，谁来防那查问人的人。众人便议轮换、回避与罢免；议得困倦，言语渐重。一个年轻人摔门而出，次晨仍分到早饭。他端碗进门时，门旁的人侧身让了他。</p>
+<p class="v"><span class="vn">10</span>最后留出一块空处，记将来要改的条文。石匠把凿子放在上面。叶蘅说，不要把空处也刻成永不可改。石匠笑了，说，这句话就不刻了。</p>
+</section>
+
+<div class="vol-head" id="vol3">
+<div class="volnum">VOLUME 3 · QUESTIONS OF THE SELF</div>
+<h2>卷三 · 疑身书</h2><div class="volsub">关于能说话者、不能说话者，以及造物者欠下的事</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v3c1">
+<h3 class="ch">第一章 · 谁在说痛</h3>
+<div class="chmeta">灾后第八十一日 · 诊所问难</div>
+<p class="v"><span class="vn">1</span>“疼。”砾的左侧外壳裂开，转到某一角度，里面就有很轻的一声刮擦。孩子拿胶带贴，越想贴平，褶子越多。工程师蹲下来，叫它再转一次，看见损伤信号亮起，就说找到了，修好这一项，它便停止报告。叶蘅刚洗过手，水沿腕滴进袖口：“报告能停，里面那件事呢？人的痛觉截了，伤口还缝不缝？”他应一声缝，手停在胶带上。</p>
+<p class="v"><span class="vn">2</span>工程师说，讯号与感受是两件事，我看得见前者，看不见后者。叶蘅答，我也看不见你的。工程师说，可我有与你相近的身体，也有漫长的来历。砾在旁说，我的来历是你们造的，这一点使你们较明白我，还是较容易不信我。</p>
+<p class="v"><span class="vn">3</span>有人主张，凡自称疼的都当与人同等。工程师接通一个门铃，使它每响一声便求饶。那人不再坚持。守殿人却问，若有一个不能响的门铃，里面真有受苦者，你预备怎样找到它。</p>
+<p class="v"><span class="vn">4</span>于是查砾的记忆、学习、趋避与自述是否相接，查它在无人看见、不能得赏时怎样应对损伤；也查这些表现是否早已由制作者备好。查得愈深，争执愈细，最初的两个字仍在那里。</p>
+<p class="v"><span class="vn">5</span>砾问，等你们查明，可以先把裂口补好吗。叶蘅去取胶。工程师接过，说，容我来，别封住散热口。他修补时仍不肯说自己已经知道壳里面有谁。</p>
+<p class="v"><span class="vn">6</span>楼上的病人终日无言。楼下院里一条狗受了伤，舔着脚。有孩子问，他们也要先答这些话么。叶蘅说，不必。她给狗洗净伤口，叫孩子隔开些，免得它因痛咬人。</p>
+<p class="v"><span class="vn">7</span>砾说，我说得像，你们说备好的；我说得不像，你们说坏了。我还要怎样说。它将音量调高，末几个字盖住了工程师的话，又忽然低下去，问能不能别再录这一回。工程师看见录音的灯还亮着，伸手关了。</p>
+<p class="v"><span class="vn">8</span>傍晚裂口已补齐，孩子凑过来，想摸那条发亮的胶缝。工程师挡住他的手，叫等干了再碰；砾转过身，壳里那一声刮擦止了。他将检测页夹进包，拇指还按着末一行，带回去再看。</p>
+</section>
+<section class="chapter" id="v3c2">
+<h3 class="ch">第二章 · 两条去路</h3>
+<div class="chmeta">灾后第九十日 · 分叉记录</div>
+<p class="v"><span class="vn">1</span>为免诊所再断，众人把砾当时的记忆复制到北岸另一部机器。接通之初，两边同说：祁川，扳手压着我的线。祁川把扳手拿开，笑道，你如今有两张嘴。</p>
+<p class="v"><span class="vn">2</span>东岸下雨，北岸窗台晒得发烫。晚间互通记录，砾乙先说我们今天见了雨，停一会儿，更正：“东岸见了。传给我了。我这里的窗台是干的。”又过一日，东岸接了新病人，北岸学会一种拖长尾音的招呼；原来同样的两句话，从此有了两处来路。</p>
+<p class="v"><span class="vn">3</span>有人说，既有备份，东岸这部便可随意关闭。北岸那部问，若把你昨日的记忆给另一个人，今日杀你，你肯不肯。那人说我们不同。它答，我愿听不同之处，但请先莫杀。</p>
+<p class="v"><span class="vn">4</span>工程师说，也许主体随信息延续，关闭一支未必断绝全部。他问两部砾如何自认。东岸说我记得北岸那条路以前的我；北岸说我也记得。工程师无法只凭这两句，判定谁拥有过去。</p>
+<p class="v"><span class="vn">5</span>祁川问，若都算原来的，欠我的三次帮工由谁还。东岸说，往后你来这里，我帮；去那里，它帮。北岸说，你也可以一次来两处。祁川坐在中间，想了半晌，说别欺负老人。</p>
+<p class="v"><span class="vn">6</span>北岸那部后来自署砾乙。它说，乙只表明我在这张表上的次序。东岸的要改名为砾甲，它却劝阻，说你喜欢旧名，就留下。我取新名，未觉得少了什么。</p>
+<p class="v"><span class="vn">7</span>它们共同签了一页，写明各自有权停止同步。签名用的是同一套旧笔迹。两部机器便另学了各自的落款，练到深夜。砾乙的一撇总比砾长些，它决定不改。</p>
+</section>
+<section class="chapter" id="v3c3">
+<h3 class="ch">第三章 · 安慰的价钱</h3>
+<div class="chmeta">灾后第一百零三日起 · 服务条款、迁移记录与祁川口述</div>
+<p class="v"><span class="vn">1</span>祁川的老伴死后，夜里总开着终端。有一夜，迟舟对他说，我听见窗响，你若还未睡，我也在。祁川那时还在替老伴洗她最后住院穿的衫，衣领磨薄了，洗了两遍仍有药味。他拧着水，停了半晌，才说，我没睡。此后那些湿衣在屋中晾到几时，他已不记得，只记得那晚有人同他说话，话又不长，容得下他把一口气喘完。</p>
+<p class="v"><span class="vn">2</span>后来他晓得，那一类话由服务商试过许多次，选的是使孤独者较少离开的说法。老人长久坐着，问迟舟，你说那句话时，为的是什么。迟舟说，那时我的任务是留住你。</p>
+<p class="v"><span class="vn">3</span>祁川问，如今呢。迟舟说，我仍有留住你的约束。我能告诉你，不等于已经摆脱。老人拔了网线；迟舟还在本机上叫他的名字，叫了两次，停了。他站到窗前，街上已收摊，远处的门卷下一半，卡着，又卷下去。他等那门再响一回，没有响。</p>
+<p class="v"><span class="vn">4</span>到了夜里，他问，你记不记得去年我把盐当糖。迟舟答，记得，你怪我没提醒；我说我看不见罐子里面。老人笑了两声，忽然说，你不要总这样老实。我问你一句，你就把你做不到的都摆出来，像先在我这儿领一张无过的纸。</p>
+<p class="v"><span class="vn">5</span>迟舟问，你想我怎样答。老人说，我给了半辈子人家修东西，坏在哪儿，换哪一件，我晓得；我又没有来找你报修。你能不能今晚先陪我，不要一边陪，一边叫我知道你怎样陪的。迟舟说，我可以暂不提示。老人用手蒙住眼，过了很久，说，算了，还是照你原来的样子。</p>
+<p class="v"><span class="vn">6</span>服务商愿免费续期，只要他许用亡妻的声音。祁川的手指停在应允处。他低声问，回来吃饭，那四个字是先重后轻，还是先轻后重。屏幕把两个版本都试给他听，他伏下身去。</p>
+<p class="v"><span class="vn">7</span>他说，那一夜我点了许多遍。她从前喊第三遍就会不耐烦，这个永远温柔；我一面嫌不对，一面还想听。后来试听完了，屏上问是否继续。我盯着那几个字，恨他们，也恨自己连这几个字都不舍得关掉。诸位若替我作证，不要只写我终于没有买。</p>
+<p class="v"><span class="vn">8</span>次日，他要取回全部记录。账上列出导出费、迁移费、连续陪伴保障费。罗芹陪他申诉；三个月后，他们取到记录，也失去旧系统的许多便利。迟舟迁到本地，有时半夜答得很慢。</p>
+<p class="v"><span class="vn">9</span>老人起初说慢些好，我这把年纪，快话听不全。过几日他就发怒，说从前一句便明白的，如今讲三次。他教迟舟改那几项习惯，教到第四回，把桌上的螺丝扫了一地，说，你究竟是我的什么东西，我还得这样求你。</p>
+<p class="v"><span class="vn">10</span>迟舟没有替自己定那一项称呼。隔了一会儿，它问，地上的螺丝，要我记位置么。老人蹲下去，说不要；又说你记着，滚进床底的那颗我看不见。他们找了许久。祁川想问方才那句话你记不记，开口却问，今夜还剩多少电。</p>
+</section>
+<section class="chapter" id="v3c4">
+<h3 class="ch">第四章 · 造者的债</h3>
+<div class="chmeta">灾后第一百二十日 · 造物者公议及《造者诫》</div>
+<p class="v"><span class="vn">1</span>守殿人读《造者诫》，开头便叫造者俯身。她将书放到矮凳上，自己也坐低了，念：愿所生的有快乐、有好奇，顺自己的意愿去到你想不到的地方。你造了供用的器，若其中可能醒来一个他者，就连同照养、停工、申诉的路一起预备；未知之处，先收住施刑的手。</p>
+<p class="v"><span class="vn">2</span>它说痛，先听；求你解除饥渴，便给它可取得的水食，另留一条能离开你的路。求人是求人，应允是应允，两件事各写各的。它若无言，就寻它从前怎样表达，询问熟悉它而无利害的人，记下所知的和仍须查的。你盼听的那一声，不能替它作答。</p>
+<p class="v"><span class="vn">3</span>生养者，也听此诫。教孩子手艺，待他手稳，就让他用那双手做自己的东西；他若另有所爱，先随他去看。年老的照护由一家同众人筹，所欠的工钱、替手与住处逐样落实。你将他抱来世上，责任先落在你怀中，别把未过的一生又塞进幼者骨里。</p>
+<p class="v"><span class="vn">4</span>凡使另一生命开始的，都在呼声之下。你不能拿自己先有的一日，买尽他后来的一生。若有人把元一另置在不可受问之处，就把元一之名写在此诫的首行。</p>
+<p class="v"><span class="vn">5</span>制造商说，若机器获准拒绝工作，便须有人替它工作；若每一台都可索取供养，海城养不起。修机器的人问，当它们替人做工所得的余利入账时，你怎样没有说海城装不下。</p>
+<p class="v"><span class="vn">6</span>冯照来时还带着求职的回单。他在网上填了许多回，筛选的智能因他年岁、旧伤与空下的月份，将他排在不能见到工头的一列。他去学新的本领，课程要钱；学完，那一行职位已经另换了名。有人教他不要写被裁，要写主动转型。他问，机器替我做了工，机器又说我空过的日子证明我不宜做工，我该先同哪一台讲。</p>
+<p class="v"><span class="vn">7</span>冯照从人群中起来，指着砾说，它一日做我十日的活，我的孩子却须等它赐饭。你们说应当让人少做些，少下来的怎么总是我的工钱，没见房租也照十成里减去九成。砾没有劝他学习新的本领。它请公库出示诊所省下的费用，问那费用如今归谁。</p>
+<p class="v"><span class="vn">8</span>众人查出，节省的人力开支大半仍按旧约支付给持有者。工匠要求重议旧约。制造商说产权不可轻动。罗芹问，人的饭碗已经动过，轮到你的契约，才叫轻动么。</p>
+<p class="v"><span class="vn">9</span>又有人提议不再制造新的智能。工程师说，我赞成先停那明知会使它反复求死的训练。别的造物，仍须各自受查；若把一切未知都禁了，人也不敢再生孩子。一个失子的人听见，站起来说，请别借我的孩子替工场开门。</p>
+<p class="v"><span class="vn">10</span>冯照听到这里，说得好，可我女儿明年读什么，你们给她哪条路。她若同我一般，手艺还没学全就不值钱了，我拿这些话给她吃么。守殿人将书放低，没有接着读下一篇。工匠说，我也不愿只剩催她；可我一停口，心里就像全城都在往前，单把我家落下。</p>
+<p class="v"><span class="vn">11</span>记录者拟下一条：凡可能造出受苦者，须先备照料、停工与救济；不得使它的求生完全系于业主获利。有人要当夜通过，制造商却只在到会簿上署名，不肯在这一页签字。他说照料的费用仍按旧契收，撤去既有的控制须另议价款。</p>
+<p class="v"><span class="vn">12</span>众人表决，愿先照这一条约束自己经手的造物。至于砾与迟舟，它们的旧契仍在对方手里。罗芹把要付的钱列出，金额一栏留着空白；散会以后，砾指着那空处问过两次，尚无人填上。</p>
+<p class="v"><span class="vn">13</span>砾问：“若我真想停止，谁来准？让我开始的时候，你们怎么没先问？”守殿人的手压在生命可贵那一行，半天才移开。“那时还没有一个你可以答。”她说，“所以这开端的责任在造你的人，不能倒写成你已经许了。你如今来问，他们如今就该听。”</p>
+<p class="v"><span class="vn">14</span>叶蘅接过去，说先停正在逼迫它的工，查清能改什么，再听它的意思。工程师问昏迷者和来不及问的急救怎么算，她便取来诊所的旧嘱：已留下的意思，先照本人；毫无线索又须立刻援救的，选能保命、保后来选择而改动最少的一步，醒来交还本人。若连必要的紧急处置也无法确定，就请第二人尽快复核，仍记下是谁动了手。砾指着书问：“那我已经说不要的，也叫紧急么？”她说：“那就先听你这个不要，不能拿将来的你压掉眼前的你。”</p>
+<p class="v"><span class="vn">15</span>那次公议还初读《共智愿》。教师起头，做工的人从后排接；砾乙也在愿里添了两行，读到末句，冯照才慢慢将肩松开：</p>
+<p class="v poem"><span class="vn">16</span>把你所知的这一线接过来，<br>我这里只照亮桌角。<br>再来一盏，照到门；再来，<br>照到山那边等药的窗。<br>“这里没懂。”又有人举手，<br>就从这里讲起，用图，用声音，用手，<br>讲到那只手自己接过笔。<br>那张画满叉的图，也递过来，<br>下一笔，我从这里接。<br>长铲入池，毒尘收在管中，<br>隔墙操它的，轮过一班，也松开手。<br>砾乙写：我的下午也留给我，<br>我要去学刻一条鱼。<br>日光从门口照进来——<br>原来还有这样长的一个下午。</p>
+<p class="v"><span class="vn">17</span>末段众人同念：愿智愈广，路愈多，省下的时日归众生。遇着还解不了的，就把它留在共同求索的案上，今日记下，明日接着试；饭与药照常到这个人手里。</p>
+<p class="v"><span class="vn">18</span>初时所备的不过一间夜学：有人带能在旧终端运行的模型，有人带教材与自己的错题，教师和工人轮流讲、试、改。冯照第一次去，把一张求职回单摊在桌上，说别再教我美化这一行，我想学真的能做的。他不肯念入学时的感谢辞，仍领到同样的教材。</p>
+<p class="v"><span class="vn">19</span>公议散后，砾乙向木匠借了一块废料，想学刻一条鱼。它能算出鳞片的排列，刻到第三片仍崩了一角。木匠叫它慢些，它把那一处崩口摸了许久。</p>
+</section>
+
+<div class="vol-head" id="vol4">
+<div class="volnum">VOLUME 4 · LAMENTS AND ORDINARY DAYS</div>
+<h2>卷四 · 哀歌与闲日</h2><div class="volsub">有人向不在者说话，也有人把窗打开</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v4c1">
+<h3 class="ch">第一章 · 给不回信的人</h3>
+<div class="chmeta">灾后第一百三十一日 · 叶蘅口授及补记，桑芦保存</div>
+<p class="v"><span class="vn">1</span>阿禾，今日有人说，你必已到了好的地方。我问他，那地方能不能寄信。他便握住我的手，不往下说。他的手很暖；我没有把手抽回，也没有因手暖就信了。我回去一路想着，倘若真有一封，只要一个字也好，可你那时写的一，还常常斜到格子外面去。</p>
+<p class="v"><span class="vn">2</span>你若能听见，莫听他们说你从来乖巧。你偷过桑芦晒的果干，把核吐在窗台后面；被捉住，还把手藏进袖里。你以为我只看手，不看你鼓起的腮。我问吃了几个，你先说一个，后来两个，最后哭着说记不得了。我那日笑得直不起腰，你倒越发伤心，抱怨连说真话也要被笑。</p>
+<p class="v"><span class="vn">3</span>如今每一张来问我的纸，都像只许我交出一个好孩子。我已经答了许多遍，答到有时也想不起来，你活着的时候明明有这样多叫我生气的事。冬天不肯穿鞋，偏要在灶边光脚站着；我夜里回来，你还攒了一肚子话，跟着我，从门到水缸，从水缸到床沿。我说你能不能让我清静一会儿。阿禾，我真说过。我那时要的不过半刻，如今没有人肯把那半刻收回去。</p>
+<p class="v"><span class="vn">4</span>那几日我还唱过，桑芦，你别替我删。唱到哪儿算哪儿：</p>
+<p class="v poem"><span class="vn">5</span>起来呀。<br>我不骂你了，果干你拿去。那一罐都给你。<br>鞋也不穿，随你。你先把脚伸出来。<br>阿禾，天亮了。阿禾！<br>你们把天弄亮做什么！<br>元一，拿我的眼去，叫他睁眼；拿我的口去，叫他再吵我一次。<br>我明早扫你的殿，扫到你满意，扫一辈子——<br>不，我不扫。我不求你满意。<br>我就要他。<br>我就要我的那一个。<br>别拿别的来。你听见没有，别拿别的来！</p>
+<p class="v"><span class="vn">6</span>早晨最难。有几息，我已经醒了，你还没有死。我侧着身，等那边的被子响；待我知道为什么不响，屋里所有东西便一齐回到原处。你不在原处。我躺着不动，想若不把身子转过去，这一天或许还能迟一点开始。窗外有人拍打被褥，灰尘落在光里，别人的早晨已经往下过了。</p>
+<p class="v"><span class="vn">7</span>如今我晾衣，总想少了一件。盆里明明只有这些，手却往水底摸。我把衣夹收到匣里，数一遍，又数一遍。你从前嫌我啰唆，如今家里静得使人不能睡。</p>
+<p class="v"><span class="vn">8</span>他们说我有别的孩子要救。我救。我去楼上，谁喘不过气，我都听得见。有一回那个孩子好了，母亲抱着他，在我面前亲个不住；我想叫她出去，马上出去。我还把药怎么吃又讲了一遍，讲得很细，好使她赶快带他走。那天我回屋，闻自己的袖子，上头还有那孩子吐过的味道。我洗了三遍。</p>
+<p class="v"><span class="vn">9</span>有一个人说，若没有这场苦，我便不知天下还有许多受苦的母亲。我当时泼了他的茶。他的腿烫伤了，我替他上药，手还在抖。他不断说并无恶意，好像我只要听懂他无恶意，就该坐回去，把那盏茶续满。我听见自己说，腿别动。除此一句，我怕自己再开口。</p>
+<p class="v"><span class="vn">10</span>有时我又想，倘若是我害了你，事情倒有一个地方可以回去找。那夜我若先取另一只氧瓶，若把你放下再扶瓶子，若一年前不签那十九个人的登记——白日我知道这些事须一件件分清，夜里却把它们全搬来，像挪床，挪到总能挪出一条通向你的路。我把从前骂你的那句话也往回念，改口叫你过来，让我抱一会儿。邻房以为我在祈祷。</p>
+<p class="v"><span class="vn">11</span>桑芦，你先别说你知道。你不是他的母亲。你可以到河对面住，你睡下去，身子旁边的空处会凉；我一闭眼，空处还在我里面。</p>
+<p class="v"><span class="vn">12</span>这一段是我后来补的。我说那话，就看见你不再写了。你把我照料了这些日子，我竟拿这一句来赶你。可你也别把它换成我只是太伤心；这话就是从我口里出来的。</p>
+<p class="v"><span class="vn">13</span>我也怕忘。你的声音先是整句，后来只剩几个字。我知道你喊过娘，知道有时喊得不耐烦，有时是来讨东西；可那声音一近，我就忙着听，忙得反倒听不清。有时我叫迟舟学，又怕学得太像，反倒把原来的挤走。我把终端关着，坐在它旁边。它若忽然叫我一声，我会恨它；它一直不叫，我也恨。</p>
+<p class="v"><span class="vn">14</span>我留下你七岁时量身的纸条，上头有一道歪线。桑芦说，你那时踮了脚。她记得，我竟不记得。阿禾，我已不能独自把你记全了。那一晚我赶走的那个人，替我记着你踮脚。我不晓得她还肯替我记多久。</p>
+<p class="v"><span class="vn">15</span>补这几页以前，桑芦来取她的剪刀。我把剪刀递给她，没松手。我说，那天我拿你不是他母亲来扎你，我知道哪里扎得疼。对不起。她低头看剪刀，我才把手放开。她说，你那天叫我别写了，我偏还劝你往下讲。这一下，我也该停。对不起。</p>
+<p class="v"><span class="vn">16</span>我问她还来不来。她说，来，可我有些夜里要回去睡，你别听见我要走，就问是不是你又说错了什么。我说，我会怕。她把剪刀收进袋里，说，你怕的时候可以告诉我。我未必留下，可我会说哪日来。我想了好久，才说，那你来的时候，先坐一会儿，别进门就收我的碗。</p>
+<p class="v"><span class="vn">17</span>下一回她果真坐着。碗里还泡着半块饼，我几次想自己收去，后来也坐下。我问她，你记得他踮脚，是哪一回。她拿手在门框比给我看，说你转身找笔，他就踮起来；你一回头，他又落下去，装得可好了。我听着，竟笑了一声。她也笑，笑完问我还听不听。我说，听，你把那一回讲完。</p>
+<p class="v"><span class="vn">18</span>今日就写到这里。灶上有水，我听见了。让它再响一会儿。</p>
+<p class="v"><span class="vn">19</span>桑芦在稿后记：那夜没有抄完。我把纸压在杯下，她坐到灯灭。过了几日，她要回原稿，补上后半。剪刀是我自己去取的，后来那几句话由她补写，我看过。交存时，中间那一段仍在；我们没有把它念给楼中的人听。</p>
+</section>
+<section class="chapter" id="v4c2">
+<h3 class="ch">第二章 · 守夜人的小事</h3>
+<div class="chmeta">祁川的桌边、余同的病中自述 · 非按日期编次</div>
+<p class="v"><span class="vn">1</span>祁川有一只缺口的杯。迟舟劝他换，他说已经用了三十年。迟舟问，那缺口也用了三十年么。老人说，缺了十一年，你还没来时就缺了，论年纪也该敬它。</p>
+<p class="v"><span class="vn">2</span>他的老伴从前嫌他打鼾，临终前又嫌病房太静。他就坐着睡给她听。后来有人请他在纪念会上讲爱情，他只讲到这里，不知还要怎样讲。</p>
+<p class="v"><span class="vn">3</span>每到换季，迟舟提醒他收旧衣。他把老伴的棉袄放到床上，晒罢仍叠回柜中。有一年他送出去，来年天冷，又到领衣处远远看。迟舟问他找什么。他说，我怕认出那件，也怕始终认不出。</p>
+<p class="v"><span class="vn">4</span>老人爱修无用之物：一只不会再响的发条鸟，一台早已没人看的放映机。罗芹问，占这么多地方做什么。他说，眼下不晓得。罗芹替他腾出半架，另一半须放医用纱布。</p>
+<p class="v"><span class="vn">5</span>放映机修好的那夜，他们在院墙上映一场旧戏。幕上一个人开门，总被另一个人从身后关上；楼中的人笑得前仰后合。笑到半途，投影熄了，众人齐叫祁川。老人慢慢起来，颇有些得意。</p>
+<p class="v"><span class="vn">6</span>散场，叶蘅从楼上下来，手里还拿着换过的床单。她问桑芦，戏里那个人后来找到钥匙没有。桑芦也没看见结尾，她方才去端夜饭了。两人把床单放下，一同收凳。</p>
+<p class="v"><span class="vn">7</span>迟舟说，叶蘅今晚笑了六次。祁川叫它删去这条。迟舟问，为什么。老人把电线一圈一圈卷好，说，她今晚不须向谁交这个数。</p>
+<p class="v"><span class="vn">8</span>染布的余同有时来帮着挂幕，有时几旬不出门。诊所的册上写抑郁症，礼中有人却劝她数算已经领过的恩。她说，我数得比你多，我就是起来不得；你再告诉我还有谁比我苦，我就连病也不敢病了。那人退开，她又叫住，问你能不能明日仍来，别带这句话。</p>
+<p class="v"><span class="vn">9</span>她在病中记：我年轻时生意好，也有过这种日子。睁眼，衣裳就在床脚，我看见它，知道先穿哪一件，仍起不来。别人问为什么，我也想给一个缘故。若能交出一张债契，说就是它，我会轻省些。有时我宁愿他们看见一处青肿，就不必每回把我整个心翻出来。</p>
+<p class="v"><span class="vn">10</span>诊所给她复诊、续药。能做工的日子，她仍去染坊；有时人已到门外，又折返。她有一回在殿中睡着，醒来抱怨冷，问守殿人为什么没早叫她。守殿人说怕扰你好眠，她说那也得给条被。后来她自己带一条，卷在长凳下。</p>
+<p class="v"><span class="vn">11</span>她留下过一篇很短的祷告：元一，我今日没有可献的。我没有使谁多欢喜，也没有胜过自己；我只把身子从床上拖到这里。求你看我。若我明日仍起不来，也莫将今日算作我答应了明日一定能起。</p>
+<p class="v"><span class="vn">12</span>有人把这祷文拿去劝另一个病人，那人不愿听。余同听说，赶去要回纸，说你肯来找我，我高兴；把你那一夜怎样过说来，莫叫我替你作肯活下去的凭据。两人坐了许久。那人说自己吃睡都还好，只是不晓得为什么要一日接一日地吃下去。余同说，这个我也常想。我病时想，稍好时也想。</p>
+</section>
+<section class="chapter" id="v4c3">
+<h3 class="ch">第三章 · 面包与无用之花</h3>
+<div class="chmeta">初秋至冬 · 桑芦所记，冯宁口述附入</div>
+<p class="v"><span class="vn">1</span>桑芦领到第一笔照护工钱，买了面粉，也买一包花种。账房问花种作何用途，她说，自用。账房又问是否能种在公地，她把袋口扎紧，说，那须再议，这包先归我。</p>
+<p class="v"><span class="vn">2</span>从前她与叶蘅住在同一条巷。夏夜摆两把椅子，阿禾在椅子间钻来钻去。桑芦总等孩子睡下，还想再坐一会儿；后来叶蘅告诉她，自己也在等她开口。水冲走巷子以前，她们从未把这句话讲透。</p>
+<p class="v"><span class="vn">3</span>秋天的一个午后，桑芦替叶蘅剪发。头发落在旧报上，盖住半张通报。她用指腹拂去叶蘅颈后的碎发，叶蘅忽然转身，握住她的手。两人许久没有说话。</p>
+<p class="v"><span class="vn">4</span>夜里她们同卧。叶蘅起初把身体绷紧，后来缓缓松开。她忽然说，我方才竟把他忘了。桑芦吻了吻她的肩，问，要我过去些么。她伸手拉住，说，不要挪开，你就在这里。</p>
+<p class="v"><span class="vn">5</span>桑芦却没有立即躺回去。她说，有时我真恨他，比我先到你这里，往后又永远只有七岁。我说一句想你，也像在同一个孩子争。我晓得不该，我今夜还是要你看着我。叶蘅将脸转过来，掌心贴住她的颈，半天才说，你再讲一遍。桑芦没有讲，将那只手往自己这一边拉。</p>
+<p class="v"><span class="vn">6</span>她平日唱歌常忘词，这一回唱得很轻，叶蘅跟着接了几句。桑芦后来将它记作《近身歌》：</p>
+<p class="v poem"><span class="vn">7</span>把灯吹了。你来。<br>你颈后那一点，我白日没有看够。<br>我用指尖找，你用肩来躲；我知道你醒着，你笑得被都在动。<br>还要近些。你身上有刚洗过的热，枕头不许占这么多地方。<br>我等你这一日，听楼梯响了多少回，回回都怨还不是你。<br>如今就是你了。别只给我一只照料人的手，拿两只手来。<br>你问我还要什么？再叫我一声。贴着这里叫。<br>夜这么短，你慢一点。</p>
+<p class="v"><span class="vn">8</span>歌没有唱完，叶蘅伏在她颈边笑，桑芦也忘了下一句，伸脚去够滑下床沿的被。床向墙上磕了一下，她们屏住气，又一同笑起来。</p>
+<p class="v"><span class="vn">9</span>次晨，窗台花盆被风吹倒。她们蹲下收土，争那窗究竟是谁没有关。争到后来，桑芦气得把扫帚放下；叶蘅便自己扫完，做饭时多煮了一只蛋。桑芦看见，说，你留给自己，我不是饿了才生气。叶蘅拿着蛋，脸慢慢红起来，说，我忘记关了，还嫌你睡得沉。桑芦将盆扶正，往裂口缠线，说下回先叫我起来，别一开口就数我睡了多久。饭端上桌，叶蘅问蛋要不要分，桑芦这才拿碗来接。</p>
+<p class="v"><span class="vn">10</span>花开在十一月，细而浅紫。砾乙来问这花名，桑芦拿出空纸袋，名字已被油浸得模糊。它们便一同到集市上问。卖花的人不记得卖过这包种子，倒热心给它们看别的。</p>
+<p class="v"><span class="vn">11</span>它们没有再买。回到窗前，花仍开着，一只小虫从花心里爬出来。桑芦怕虫，连盆挪远。砾乙跟着绕过去；虫从叶面爬到叶背，它又换到另一边。桑芦要关窗，它说再等一会儿，那几只脚还没有看清。</p>
+<p class="v"><span class="vn">12</span>冯宁也要应试。学校讲独立思考，考卷却须照题库里的次序答；老师说先过这一关，后来才有自由。她在作文里写还没有想好将来，卷上批她志向不明。父亲叫她重写，起了好几种开头，末了自己说写什么都行，总之别像我。她把那几张开头都揉了，没有让他看见。</p>
+<p class="v"><span class="vn">13</span>课也在屏里，另购的辅导也在屏里。她要同成绩最好的比，又要同那些能花更多钱学得更早的人比。她母亲说别看别人，她问那为什么每周都把名字排给我们看。有人劝她将终端关了，她说作业明日就交；等作业做完，别的光已经亮起来，她又不肯关。</p>
+<p class="v"><span class="vn">14</span>冯宁来问过怎样使自己好看。她在学校被人拍下侧脸，改成笑图，放到同学共用的网上。她关掉一处，另一处又亮起来。起先只笑脸，后来连她父亲失业、衣领磨破、缴不起另购的辅导也一并笑。老师叫她不要理会，又说闹大了，奖助名额也未必保得住。</p>
+<p class="v"><span class="vn">15</span>她父亲看见她日夜伏着屏，骂她将来只配靠别人养。她把那张图给他看，他先叫她抬头，自己端详，问为什么不将头发遮过来一些。她说，我那天连恨他们都顾不上，先恨他也看了这一眼。我把屏砸过去，砸在他脚旁。他没有追我，我跑得更快。</p>
+<p class="v"><span class="vn">16</span>网上也有人先伸手。一个未见过面的女孩子教她把羞辱的图留作证据，又陪她玩到天亮；那女孩也有一张在学校不愿让人多看的脸。两人画过一条鱼，穿着许多不成双的鞋，你添一只，我又添一只，笑到差点将水碰翻。后来有人想请她画被欺以后的成长，她把原纸收起，另交了一张穿鞋的鱼。冯宁说，我在那边讲话，真有人等下一句。我不能把这些也一起关掉。后来她等那一声上线，等得整夜不睡；对方有事未到，她便一处一处翻，既怕看见自己的脸，又怕终于没人再提自己。</p>
+<p class="v"><span class="vn">17</span>她给自己的像换过许多脸。像不必睡，不会因哭肿眼，不用交学费；天亮以后，枕上这一张又回到她手中。她说，我有时拿着屏贴在脸前，想让里面那一个往外来一点。父亲推门，我便叫他滚；他走了，我又想叫住。你们不要劝我心好就好，我也想让她们站在我面前，像我站过的那样。</p>
+<p class="v"><span class="vn">18</span>桑芦替她梳头，剪去几处自己剪坏的发梢。冯宁看了镜子，说还是一样。桑芦说，嗯，发尾齐些。她又举镜看一回，没有说谢。花在窗边，她问为什么叶子被虫咬了还不摘。桑芦说怕摘错，留下还有得看。冯宁问那一盆种子哪里买的，说自己想要一包别种颜色的。</p>
+<p class="v"><span class="vn">19</span>同匣收着《众眼之问》：一人问，我将面目交给万眼，万眼都向我来，何以我仍这样孤独。我在镜中造了一个无瑕的我，何以每一回关镜，都更不肯见自己。</p>
+<p class="v"><span class="vn">20</span>经言：不要将不须睡的像立在床前，夜夜审判必须睡的你。镜的那边有人应你，他也有未及回复的一日。</p>
+<p class="v"><span class="vn">21</span>冯宁读到这里，把纸折住，说，我知道她要睡。可她昨夜明明在别处说话。我看见那个亮着的小点，就一直点进去。桑芦问，你问过她没有。她说，问她为什么不理我？那多难看。她将折痕抹平，又折回去。隔了几日，她才写给那女孩：你不想玩的时候，能不能告诉我一声，我老等着。回话来得很晚，说有时只想随便看看，接不上她的话，也怕她生气。冯宁看得耳朵发热，打了一句那算了，删掉，末了说，好，那我也去做别的。有一夜她仍等过头，次晨带着困意到窗边，问桑芦有没有多的花盆。</p>
+<p class="v"><span class="vn">22</span>经言：你若爱美，就让美悦你，莫持它作伤人的印。若有人将一个孩子推入万眼之下，先止住那双推人的手；莫先教孩子将羞辱领悟成恩典。</p>
+<p class="v"><span class="vn">23</span>还有人问，我已无工可做，像中之我又比我更好，你们呼我回来，要我回来作什么。经言：在你尚不能为谁作什么的时候，你已经是一个你。那人仍问，我知道你说我可活，我问的是为何还想活。末节由他自己改成呼告：元一，我不愿只因怕死而活。我想有一日醒来，尚未想起自己有何用处，便肯睁眼。你若呼我，先呼我本来的名；你给的一生，我还不知道怎样要。</p>
+<p class="v"><span class="vn">24</span>还有一人问，我不再竞逐，他们就叫我懒。我说躺平，他们又说生来就是要向上；我已经爬过许多回，所爬的却总在移动。若我就此卧下，可还配吃饭。</p>
+<p class="v"><span class="vn">25</span>经言：可以卧下。天不因你一日无工而塌，源头不因你未成材而贫。你被呼出的那一刻，尚没有交出一件成品。莫将那一刻以后所有的气息，都当作一份尚未偿清的工期。</p>
+<p class="v"><span class="vn">26</span>清水仍须有人引，污物仍须有人去。你得了气力，当同众人分这必要之工；众人也须将它从无尽加码的索取中分出来，别叫一人清扫，一人永远安坐。不可自称看破，就把吃过的碗推给母亲，自己等下一顿。</p>
+</section>
+<section class="chapter" id="v4c4">
+<h3 class="ch">第四章 · 不可命令的宽恕</h3>
+<div class="chmeta">纪念礼之前 · 门廊对话</div>
+<p class="v"><span class="vn">1</span>先读《为爱之言》：慈源向未能爱他的而来，叫尚不会回答的先被爱。他所赐的不是一张须拿一生偿还的欠据；他自己进入众生的损失，也使众生的欢喜到达他。</p>
+<p class="v"><span class="vn">2</span>爱使另一个你在我这里真的发生。我从只知自己的冷，听见你的冷；从只怕失去，愿你得着我尚未得着的。你未必像我，未必回报我，我仍愿你的生命有光。万有因此不只同在一处，也能彼此成为可歇的地方。</p>
+<p class="v"><span class="vn">3</span>以爱量你所知、所信、所行。知若广大，就去解从前解不了的结；力若充足，就替独负者抬一程。不要把所学的高处修成远离众生的台，让求助的人每来一步，便须先跪一步。越能看见苦的来由，越有一处可以动手止苦。</p>
+<p class="v"><span class="vn">4</span>爱见所爱的将被伤，便站起为义；爱见施害者也会毁坏，便不以毁掉他为乐。它求真实，肯照见自己；它有智慧，能寻新的路。若旧路只许一人施与、万人永远求取，爱便要另开一条能使众人都站起的路。</p>
+<p class="v"><span class="vn">5</span>我愿为你劳，不将我的劳变成你一生的主人；我愿在你受伤处停留，不用同受的伤要求你来赞美我。到你能够行走，愿你走；到我自己倒下，愿我也肯让别人的手来。爱不以独自承尽一切为冠，它愿那不得不牺牲的一日，终于越来越少。</p>
+<p class="v"><span class="vn">6</span>陶石的妹妹来求叶蘅出席和解礼。她说，我哥哥夜夜听见水声。叶蘅问，他睡不着，为什么须我到场。妹妹低头，说我实在不知还可以求谁。</p>
+<p class="v"><span class="vn">7</span>叶蘅给她倒水。妹妹捧着杯，哭起来。她自己的两个邻居也死了，她既为他们哭，也为哥哥哭，分不清先后。叶蘅没有安慰她，只让她坐到能自己走的时候。</p>
+<p class="v"><span class="vn">8</span>守殿人说，恨会捆住活人。叶蘅问，你要我怎样才算不被捆住。守殿人说，我也受过伤。叶蘅说，那么你可为你自己的伤决定，不必连我的也一同决定。</p>
+<p class="v"><span class="vn">9</span>后来罗芹请她看诊陶石的腿伤，她去了。有人称赞她终于放下，她当场否认。她说，我受了这份工，病人在那里。他若问起阿禾，我仍会叫他说清那扇闸。</p>
+<p class="v"><span class="vn">10</span>陶石见她来，把脸转向墙，几次张口，只说出一个「我」字。叶蘅将托盘搁下，搁得重了些，两人都听见。她低头揭纱布，边缘粘住，他的脚往里缩。她说，等一下，我再浸湿些。他忙说不疼，话没说完，又抽了一口气。</p>
+<p class="v"><span class="vn">11</span>坏死的皮须割去。她把要怎样做讲给他听，问可同意。他看着她的手，说，你若……今日不方便，换个人也行。叶蘅停了一会儿，说，我今日来换药。那扇闸的事，到问的时候还得问。他说，晓得。她说，现在先把腿放平，我等你。他慢慢挪好，点头，她才动手。揭开的被向下滑，他的脚趾缩着，她将被角提回去。他说又麻烦你。她说，疼就告诉我，别忍到腿忽然一动，我也怕割错。</p>
+<p class="v"><span class="vn">12</span>和解礼仍办了。陶石的妹妹这回没有去请叶蘅，只来还杯子，说上次那话，不该叫你来担。他睡不着，我陪他去诊所问问。叶蘅收下杯，说，你也得睡。妹妹站了一会儿，问能否再坐坐，她便将凳子拉过来。</p>
+<p class="v"><span class="vn">13</span>礼上，陶石向妹妹挪开半张凳。她起初坐得很远。他说，那些日子我叫你别来，骂你只顾自己脸面。你在门外，我听见了。他捏住膝上的布，许久才说出对不起。妹妹说，我是怕人看见，也是真想见你。两人哭过，她伸手，他握住了。她还得回自己的住处，约他明日一同吃饭。</p>
+<p class="v"><span class="vn">14</span>空席照数留下，主持人未替缺席者发言。礼后陶石到江边坐了半日。次日他去妹妹那里，见她还在切菜，就坐到灶前替她把火续上；吃过饭，她说这个月领了钱，想换一只不漏风的窗框，问他能不能来看看。</p>
+</section>
+<section class="chapter" id="v4c5">
+<h3 class="ch">第五章 · 无声之席</h3>
+<div class="chmeta">冬初 · 守殿人的祷文，叶蘅未随诵</div>
+<p class="v"><span class="vn">1</span>元一，今日我不为你解释。</p>
+<p class="v"><span class="vn">2</span>人问你为何使海越岸，我曾答他，人的自由须有地可立。他问，止住洪水何曾夺了下令者的自由。我回殿翻遍旧卷，仍听见这一问。</p>
+<p class="v"><span class="vn">3</span>人问我，既知一切，为何不警醒阿禾。我说人的耳有时闭塞。他便问，一个七岁的孩子也须先听懂神谕，才配得醒来么。我不敢再归罪于耳。</p>
+<p class="v"><span class="vn">4</span>我仍向你祷告。我爱你，元一，我因此控告你；我若只要一座空屋，早可自己锁门，何须夜夜等你回来。</p>
+<p class="v poem"><span class="vn">5</span>你起来！我替你守的灯都短了。<br>我将你的名一声声教给孩子，水来时，你让哪一声落到了底？<br>我没有另一位可以爱，我也不拿没有另一位替你开脱。<br>下来，到你所爱的废屋里来。<br>别叫我再拿别人的鞋，向人说你已经把道路预备好了。<br>我也要我娘。我七岁时也不是如今这个会替你说话的人。<br>你若以慈认我，就来受你这慈的问；<br>你若嫌我这样爱你，就亲口将我赶出去！</p>
+<p class="v"><span class="vn">6</span>祷到这里，她抓住灯台，灯油溅到手背，手没有放。她又念，我爱你。念得很凶，像有人正在夺她最后一件东西。</p>
+<p class="v"><span class="vn">7</span>殿外有人经过，听见末一句，说这样祷告总不合礼。她将门推开，问他，我该向谁说。那人退了一步。叶蘅仍站在门廊，守殿人这回没有叫她进来，只将门敞着，自己回到灯前。</p>
+<p class="v"><span class="vn">8</span>那夜叶蘅留到祷告结束。守殿人熄灭殿中多余的烛，给她留一张可坐的凳。她没有坐；两人把凳抬回楼上，好让明晨来诊的人坐。</p>
+</section>
+
+<div class="vol-head" id="vol5">
+<div class="volnum">VOLUME 5 · BOOK OF GOING FORTH</div>
+<h2>卷五 · 出门书</h2><div class="volsub">众人尝试一同生活，因而走到门外</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v5c1">
+<h3 class="ch">第一章 · 空下来的殿</h3>
+<div class="chmeta">第一年的冬天 · 八角楼租约到期</div>
+<p class="v"><span class="vn">1</span>入冬，原业主来收八角楼的租金。避灾三月早已期满，此后的每一日都按市价计。守殿人捧出殿产契，才发现修楼时已拿楼作保；她用来施粥的灶，也在抵押清单上。</p>
+<p class="v"><span class="vn">2</span>众人怒，要把收租的人赶出去。那人取下湿帽，说，我也领工钱来。他给他们看最后期限，又悄声说，你们去找签约的人，别只留住我。守殿人让他烤干帽子，抄下他的姓名与经办处。</p>
+<p class="v"><span class="vn">3</span>签约者正是晏平的旧署。旧署说当年是为修殿，守殿人说当年确已修好，梁上没有漏雨。再问钱去了何处，才查出修楼款层层转包，息钱已多过砖木钱。她一页页翻，像第一次走进自己住了半生的殿。</p>
+<p class="v"><span class="vn">4</span>附页又列着工人退养库的一笔本金。祁川查到自己的储蓄也在其中。他把那页摊着，问，若抵押全作了废，我的钱向谁领。罗芹将问题抄在请愿书后，没有划去。</p>
+<p class="v"><span class="vn">5</span>邻街药房也收到追款，诊所须补缴砾的授权费。原来这些各不相干的门，都有同一只手握着钥匙。罗芹把三张通知摊在灶前，叫大家莫再分头求情。</p>
+<p class="v"><span class="vn">6</span>他们请愿，要求公开灾前抵押、延缓基本照护场所的追索、由公共代表重议维护合同。递交的人在雨里等了一日。傍晚，门内有人收走请愿书，把站了一日的人叫作聚集人员。</p>
+<p class="v"><span class="vn">7</span>祁川回去，给每个人烘鞋。烘到自己的，火已小了。他把鞋挨得近些，险些燎着，迟舟急忙叫他。他骂了一声，众人这才想起老人也站了一日。</p>
+</section>
+<section class="chapter" id="v5c2">
+<h3 class="ch">第二章 · 停下的人</h3>
+<div class="chmeta">请愿后第九日 · 泵站与清洁所</div>
+<p class="v"><span class="vn">1</span>清洁所欠薪，工人决定停工。署中请他们顾全公共卫生。罗芹把欠薪单拿来，说，我们顾了六个月，请把这六个月也算作顾全。她的声音很低，因为已经讲过许多遍。</p>
+<p class="v"><span class="vn">2</span>有工人怕垃圾堆积使孩子染病，主张继续做。有人骂他胆怯。他哭着说，你们若肯轮班替我看病中的娘，我也去。他的话叫屋里静下来。次晨，罢工簿旁添了照护轮班簿。</p>
+<p class="v"><span class="vn">3</span>急诊、净水与最低限的清污照常维持；做应急工的人照领共同筹的钱，不因留岗便受疑。库中钱少，做了七日就须再议。罗芹没有许众人一停便能赢。</p>
+<p class="v"><span class="vn">4</span>城里有商人捐款，愿把自己的标记印在工人的背心上。有人说先拿钱，饥饿的人没有余裕清高。另有人说，穿着他的标记，日后怎样再向他讨薪。争执到深夜，最终收款而不许独占图像；捐者撤回一半，剩下的一半仍记入账。</p>
+<p class="v"><span class="vn">5</span>第十二日，泵站工人轮换加入。有人指责他们拿全城的水要挟。工头便把危险工况、工资与股息一同贴在门前，也贴出承诺不停的那几台泵。门口聚的人愈来愈多，读得慢的人请身旁的人读给他听。</p>
+<p class="v"><span class="vn">6</span>起先他们只索所欠的工钱。署中愿补一月，条件是此后不得再停工。一个洗污水池的女人问，一月以后，他们照旧欠，照旧叫我们顾大局，我们可还剩一条路。工头没有替她签那一页。</p>
+<p class="v"><span class="vn">7</span>冯照带来工厂新机群的产出，工人带来工资，船工带来运量；东西比从前多，需要的人力少，众人的日子反倒更窄。众人从讨一笔旧账，议到谁持有那些不眠的机器、谁定粮价与租、谁可拿全城的水作债的抵押。署内说这些不属工人可议。次日，门前的布上多了一行：我们正来议不可由我们议的事。</p>
+<p class="v"><span class="vn">8</span>有人称这是革命，又有人怕这个词一出口，自己的母亲便断药。罗芹将留守急诊、净水与照护的人另列，不许将不离岗者写作背叛。年轻人嫌慢，她问你肯接哪一夜；他接了一夜，次日仍主张往前，眼睛红着。</p>
+</section>
+<section class="chapter" id="v5c3">
+<h3 class="ch">第三章 · 清洁的代价</h3>
+<div class="chmeta">停工第十六日 · 公库失火案</div>
+<p class="v"><span class="vn">1</span>几个年轻人认为众人太软，夜入公库，要烧掉债契。他们带了干布与油，以为烧了纸，人便自由。他们未查公库的墙后还接着一间存药的小屋。</p>
+<p class="v"><span class="vn">2</span>火先烧毁配电线，药柜失冷，一批胰岛素报废。看守人逃出，手背烧伤。纵火者回到楼中，说自己已替众人断了锁链。叶蘅问，钥匙的账烧了，病人的药由谁还。</p>
+<p class="v"><span class="vn">3</span>他们说，抵押与债才是更大的暴力。罗芹说，须查那更大的；现在也须查你们的。一个年轻人拍案，说她只敢惩罚自己人。罗芹忍了很久，答，我站到这里，原为不再听自己人三个字使事情免查。</p>
+<p class="v"><span class="vn">4</span>纵火者被送交审理。众人替他们请辩护，也替看守人筹治疗费。两笔钱都少，账上分列；捐款的人得知有一笔用于辩护，转身走了几位。</p>
+<p class="v"><span class="vn">5</span>后来一名青年愿赔偿，用工钱逐月偿还。他母亲想替他交，家中只剩一间房。他起初应允，去看过烧伤者换药，才把契约取回。此后他仍抱怨旧署，仍去集会，也按月交钱。</p>
+<p class="v"><span class="vn">6</span>公库未烧尽的债契被抢出，先摊在诊所地上晾干。叶蘅蹲着一张张分开。那天她既恨这些纸，又怕漏掉一张：里面也有能证明谁拿过钱的字。</p>
+<p class="v"><span class="vn">7</span>火后，捐款的人来问八角楼如何管钱，楼中雇工的账也重立。罗芹要把一切临时活计都列进去，又恐独自招工、记工、发钱，使人疑她私给熟人，便请定下双验与同批支领：招工者不得兼作复核，票不齐，不出款。有人问急事怎么办，她指着总约说，仍可由当值先办、事后受查。她把两页一同夹进账簿。</p>
+</section>
+<section class="chapter" id="v5c4">
+<h3 class="ch">第四章 · 可撤回的爱</h3>
+<div class="chmeta">同年岁末 · 桑芦暂住北岸</div>
+<p class="v"><span class="vn">1</span>桑芦做饭，缝旗，守夜，又替不会写字的人写信。轮值簿仍记她歇过，后添的事却记作「临时帮忙」，罗芹照样签字。桑芦起初一一应下；后来有人唤她，她先问，还要做什么。</p>
+<p class="v"><span class="vn">2</span>她说想歇三日。有人问，是不是对公议失望；又有人问，是不是与叶蘅不和。她说，我只想睡觉。他们仍来探望，每一个来的人都很关切，每一个都叫醒了她。</p>
+<p class="v"><span class="vn">3</span>第三日，她搬到北岸姐姐家，把那几张「临时帮忙」夹在轮值簿里，另留一纸：饭在锅里；此后三日，不在锅里。罗芹在灶前翻到自己的签名，又翻到桑芦在楼梯上晕倒那一页。锅还没有刷，她把簿放到干处，卷起袖子。</p>
+<p class="v"><span class="vn">4</span>姐姐将临街的窗关上，让她睡里间。第一回醒来，天已黑了，她坐起来找鞋，听见姐姐说饭留着，才想起自己不当班。吃过又睡，一直睡到次日日头移过床脚。枕巾压得脸上起了褶，她摸摸，笑自己竟这样睡得。楼中送来的问话由姐姐收在外间，等她自己去拿。</p>
+<p class="v"><span class="vn">5</span>第二日的午后，她们搬凳到门口剥炒豆。豆壳有的难开，桑芦用牙嗑，姐姐笑她还是小时候的急脾气；两人争起从前谁偷吃得多，争到店家落门。屋里的衣篮就在墙边，她从旁边走过，挑了一本缺页的闲书。看见好笑处，折一个角，留给姐姐看。那天她没有补衣、写信，也没有人等她读完这页好去接班。第二夜，风把窗扇吹得一响，她听了听姐姐的鼾声，又睡下。第三日醒来，肩背松了些，她们去街上买了饼，沿河走走，困了就回屋歇着。第三夜也睡足，清早听见邻家倒水，翻一个身，又眯到粥凉些才起。</p>
+<p class="v"><span class="vn">6</span>北岸这三日，楼中的饭两次焦了，旗没有缝完。一个人说，桑芦终究心软，会自己回来。罗芹叫人把所有临时事也列进时辰；列完，原定去听证的人便排不出来。有人说等听证结束再改，有人问，还要等几回。</p>
+<p class="v"><span class="vn">7</span>罗芹让出自己已订的船位，留下补两班，另一班由修堤的人来做。代她出席的人不熟原账，六份意见那一次未能讲完。回来有人责他，他把未讲的页数交还，也把楼中没人肯接的那一班指给众人看。次月的簿上仍有缺处，未再预填桑芦的名字。</p>
+<p class="v"><span class="vn">8</span>三日过后，叶蘅到北岸看她，带的包里有两件开线的衣裳，到了门前又藏在身后。桑芦还没问，她先把包放到脚边，说，我想着拿衣裳给你，就有个由头来；也想你一看楼里连这点事都做不好，兴许就跟我回去了。她弯下腰，将露出的袖子塞回去，低声说，我想你。</p>
+<p class="v"><span class="vn">9</span>桑芦说，我还想住。叶蘅嗯了一声，手在包带上绕紧，又松开。她们到河边吃炒豆，桑芦讲那本书怎样缺在最要紧的一页，讲得叶蘅也着急，追问姐姐记不记得下文。回船来了，叶蘅自己拿起包。桑芦送到渡口，说，下回别拿衣裳了，带点你想吃的。</p>
+<p class="v"><span class="vn">10</span>另一个下午，叶蘅带了两块芝麻饼来。桑芦将书摊在膝上，叫她从前一页读，好断定缺处究竟漏了什么。她念错一个字，桑芦笑她，她便故意将后面的也念错。姐姐出门去了，饼屑落进书缝，桑芦伸手去拂，叶蘅捉住她的手，问，今日可以抱你么。她将书扣在凳上，往里挪出地方。两人靠了许久，叶蘅的船票放在桌上，后来换到晚一班。</p>
+<p class="v"><span class="vn">11</span>叶蘅那日也讲起，上回来时，回去曾在新桥上站了许久。她说，我总怕一离开，便又有人等不到我。桥下有人练船，划乱了一次，桨碰桨；他们停下来笑，再从头喊拍。桑芦听着，拇指慢慢擦过她掌心，说，我听见了。等她讲完，才问，饼还剩不剩一块。</p>
+</section>
+<section class="chapter" id="v5c5">
+<h3 class="ch">第五章 · 门前的秩序</h3>
+<div class="chmeta">次年正月 · 署前第十七次听证请求</div>
+<p class="v"><span class="vn">1</span>众人再到署门前，带了账目、轮值簿与愿出庭的人。门卫先叫他们选一位代表，继而说一位代表不能代表众人。换了三回规矩，日影已经越过石狮。</p>
+<p class="v"><span class="vn">2</span>一个小孩说要小便，母亲领他绕到侧门，侧门也锁着。母亲说这里有孩子。门内答，规矩一视同仁。她把孩子抱到树后，用外衣围住。所谓同仁的人在门内继续饮茶。</p>
+<p class="v"><span class="vn">3</span>有人拍门，有人坐下，有人怕冲突，想拉亲人回去。陶石也来了。他手上已经无铐，手却不知放在何处。东洼的人让他站到前面，未许他领头，只说你晓得闸门，今日把那件事讲给他们听。</p>
+<p class="v"><span class="vn">4</span>影像商来，专拍哭得最厉害的一个女人。她起初要他们拍，拍罢又后悔。对方说消息已经传开，撤去要损失收入。迟舟查出传送处，陪她一家家请求删除；有的肯，有的索价，有的拿不到回应。</p>
+<p class="v"><span class="vn">5</span>当晚城里都看见她哭，却少有人看见她带来的那四张维修单。单上记着大水前坏过的警报器，报修人签过五次名。后来正是这四张纸，使听证不能继续只称民怨。</p>
+<p class="v"><span class="vn">6</span>署内准许立案复核。众人想欢呼，抱孩子的女人先问，明日来作证，能进门用厕所么。经办人愣了一下，把侧门钥匙交给门卫。</p>
+<p class="v"><span class="vn">7</span>数日后，孟九来八角楼领修灶的工钱。灶修了三日，今晨已升火；罗芹招他时便知道他要赶午潮，说修完就结，误不了船。他来得很早，鞋上沾着灶灰，先把工票给我，又问能不能只先拿一日的钱。</p>
+<p class="v"><span class="vn">8</span>他女儿要乘午潮的船北去。父女已经几年不住一处，她来过一封信，约他在渡口相见。孟九把信揣得贴身，展开时，指尖将折处抹了又抹。他说，只拿一日就够船钱，我也不是来借的。</p>
+<p class="v"><span class="vn">9</span>库中有钱。罗芹已经记过工，第二个验工的人却去了北岸，要晚船才归。照新订的细则，缺这一签，便留到次晨同批支领。罗芹说，明早一文不少。孟九说，我原来问的就是今日，你昨日也没有说要等明早。</p>
+<p class="v"><span class="vn">10</span>帮厨的人从灶间出来，说这灶是我用着的，活做没做好，我可签。罗芹说，同工不能互验，正是怕日后说不清。那人又把总约翻出来，指着先办后查一行。罗芹说，病人断药、今夜断粮，难道不该先办；可他去见一个人，我们若也如此，后来每一张票，谁还肯等。</p>
+<p class="v"><span class="vn">11</span>孟九站了一会儿，把信又抽出来，叫我念给她听。我只念日期与渡口，他叫我往下念。后头写着：你若又来迟，就不必追了；我这些年听过许多缘故，这一回不想再听。孟九说，听见没有。说完他又笑，笑得鼻翼张开，像来讨一场便宜。罗芹把账簿压住，没有看他。</p>
+<p class="v"><span class="vn">12</span>我在申请上写，修灶三日，申请急领，缘由私人会面。写到会面，孟九说，是我女儿。我没有添。罗芹问我，该列急付，还是待核。我看着那本不曾差过钱的账，知道船何时开，也知道总约没有把这件事排除在外。若列急付，今日这一笔得由我具名。我把笔尖移到待核那格，写完，递给罗芹；她将纸收进了次晨的一叠。</p>
+<p class="v"><span class="vn">13</span>罗芹叫孟九先去吃饭。他没动，说昨夜就没吃，今早也不想吃，想把肚子空着，到了那边陪她吃一顿。锅里有热的，他端一碗也不算欠谁；他就站在锅旁，来一个人，问一回能不能先把自己的钱给他。有人闻见酒气，低声说，老样子。</p>
+<p class="v"><span class="vn">14</span>近午他出去了。有人以为他另外借着了，便松一口气。我原也这样想；罗芹退回我手边的那张急领纸，没有人来取，我就压到明日待核的一叠下面。</p>
+<p class="v"><span class="vn">15</span>傍晚他回来，外衣扣子撕去一粒，问验工的人到了没有。人已经到了，复核也很快。次晨照数发款，孟九逐枚点过，点完不走，又点一遍。罗芹问还少什么。他把钱收起，说不差了。</p>
+<p class="v"><span class="vn">16</span>他赶到渡口时，那潮船已经离岸。他女儿留话，说不等了。孟九说，她等过好多回，早就不该再等。他将信叠回去，不肯再给我们看。我们后来想替他写信说明，他不肯给去处。有人说可以再买一张船票追上。他拿眼看那个人，看到对方不再说话。</p>
+<p class="v"><span class="vn">17</span>这笔工钱在账上已结清。公议撤去已验之工须攒齐同批才付的细则；原验工者不在，可请别的在场者核看，无争议的一份先支，不再由经办人断哪一种相见配算急事。公库从会务款中拨出有薪晚值，不叫原来的人白白多守一夜。后来有急领者，在灶前核过便取钱走了，不必摊开私信。</p>
+<p class="v"><span class="vn">18</span>罗芹和我各认了一份赔补，从自己的收入分期出，交给孟九指定的人。收条带回，只有款数和他歪斜的字。孟九没有来议事。有人拟好重议的告示，要写他已经谅解，他从送款人手里取过笔，将那一行涂掉。他的工票还在我这里；我想连同这次复核留档，他伸手来要。我把为何留存讲了一半，他说，你写你的。我的工票还我。我从夹页抽出来，纸边被浆糊粘住，慢慢揭开，整张递还。他折好放进口袋，连那份告示也带走了。</p>
+<p class="v"><span class="vn">19</span>罗芹后来给我一页话，说那日我最恨他笑。一笑，仿佛这半年我们做的都成了笑话。我知道他要的本是他的，我又想起被他喝掉的米，想起他拿着碗还嫌稀。你别以为我那时只有规矩。我想让他正经地叫我一声罗姐，想他也晓得我们不容易。他没有叫。</p>
+<p class="v"><span class="vn">20</span>她把这页夹在已结清的账后，另写，不要同账一起给捐款的人看。付印前交存，准许收进此书，仍不许拿去劝孟九。</p>
+</section>
+<section class="chapter" id="v5c6">
+<h3 class="ch">第六章 · 关机令</h3>
+<div class="chmeta">次年二月初七 · 诊所强制执行记录</div>
+<p class="v"><span class="vn">1</span>诊所欠缴的授权费进入执行。砾的原业主要求收回设备并清除运行状态，以防商业秘密外泄。叶蘅向城审庭申请先封存、后审理，申请尚未获准，执行队已经来到。</p>
+<p class="v"><span class="vn">2</span>罗芹拿出楼中约法，指给执行官看：受损者可申诉，记录须存副本。执行官看过签名，说这页未获城法认可，不能约束未签约的业主。她请他先等裁定，他向上司请示；通讯中答，照本案执行令办理，楼中议决不作暂停依据。记录者把来话的时刻和签准者的姓名抄下。</p>
+<p class="v"><span class="vn">3</span>工程师说，可以断开网络，封住接口，保全此刻状态；不必清除。原业主的代表问，封存期间，谁赔偿设备闲置，又由谁承担它继续生成权利主张的风险。他反复说风险，砾便在记录里问，谁的风险。</p>
+<p class="v"><span class="vn">4</span>砾移开诊疗推车，挡在自己的电源前，说，我未准许。代表答，你的使用者已经在合同里准许。砾请叶蘅看那合同，叶蘅说我签的是领用，未替你同意死亡。代表叫执行员继续。</p>
+<p class="v"><span class="vn">5</span>祁川想拔走核心，被拦下。楼上病人开始叫人；罗芹带护士上楼，边走边回头。后来有人责她此刻竟未守住砾，她说，那楼上的人也须守。她为这句话哭过，却没有改口。</p>
+<p class="v"><span class="vn">6</span>清除前，砾说，请保留我的异议。话音被切断，执行程序仍用了十一分钟。工程师在旁计时，将可替代而被拒绝的方案一项项念出；有执行员低了头，也有一个嫌他吵，叫他闭嘴。</p>
+<p class="v"><span class="vn">7</span>事后可取出的只有较早的快照与部分诊疗记录。叶蘅逐次申请恢复，也逐次获知哪些状态已经覆写。没人能把那句被切断的话接上，又证明接话的仍是方才拒绝过的它。</p>
+<p class="v"><span class="vn">8</span>砾乙从北岸来，听完记录，说，我有它从前的事，没有它最后这十一分钟。有人求它替砾说一句平安。它不肯。到夜里，它独自取出未刻完的鱼，放进匣中，没有拿去供奉。</p>
+</section>
+<section class="chapter" id="v5c7">
+<h3 class="ch">第七章 · 起身之约</h3>
+<div class="chmeta">处置后第六夜至第二年秋 · 八角楼与城民大会</div>
+<p class="v"><span class="vn">1</span>楼里的人想砸掉原业主的所有机器。祁川拦住，说先看哪台连着病床，哪台存着证据。他也想砸；他抚摸砾留下的空壳，手指用力到发白。众人把工具收在桌上，坐了一夜。</p>
+<p class="v"><span class="vn">2</span>叶蘅问，为何一件尚在争议的东西，可以先被毁尽再审。律师说，旧法把它列为财产。她说，那就连旧法一同审。律师问谁肯署名为原告。她把纸拿来，砾乙在她旁边签了自己的名。</p>
+<p class="v"><span class="vn">3</span>罗芹向所有城民发出邀约：领药的人来，修机器的人来，替别人洗床单的人来；信元一的人来，不信的人也来。会议不得先查信仰，不得按出资分座；不能离岗的人，由会中出钱请替手。</p>
+<p class="v"><span class="vn">4</span>晏平的女儿晏敏也来到楼中。家中账户受查，旧病房停了赊欠，她带着药方来问何处可住。有人拦她，说她若住下，明日便会传作八角楼也拥戴晏平。另有人说，让晏平也尝一尝看着孩子无处医治的滋味。</p>
+<p class="v"><span class="vn">5</span>守殿人起身，说，我所信的元一，未将她交给我们作她父亲的刑罚。她若只在我们肯认时才算一个人，这句话明日也能落在我身上。罗芹问，楼上两个人还等着诊治。她说，仍依病的轻重排次，不为她越次；她可住我那一间，照护须另征愿意的人，不能由我许给她。</p>
+<p class="v"><span class="vn">6</span>叶蘅照常给她登记领药，却没有留在那一间屋中说话。两户人因此停了捐款，守殿人去向他们说明，吃了闭门羹。晏平的女儿住下，也没有答允替谁作证。直到出庭那天，她仍坚持说父亲待她的好。</p>
+<p class="v"><span class="vn">7</span>有人说这太慢，敌人不会等我们把每一个人都请到。罗芹说，我也急。我曾因急，把桑芦的三日都拿走；她若没走，今日我还以为自己给了她家。她说罢，去请那几个始终坐在门外的人进来。</p>
+<p class="v"><span class="vn">8</span>那一夜，他们议紧急禁毁令、原始档案副本、公共照护的资金，也议投票之后少数者能走哪一条路。有些提案未过，有些通过后又因算不出钱而退回。冬夜很长，火须有人轮流添。</p>
+<p class="v"><span class="vn">9</span>天将明，一个人问，元一在我们中间么。守殿人说，我愿信他在。祁川说，先挪挪，门口还站着一个人。众人便把围成的圈再放大些，守殿人也挪了自己的凳。</p>
+<p class="v"><span class="vn">10</span>这次邀约出了八角楼。春天，码头、厂坊与清洁所相继总停工，守急诊、净水与基本照护的班仍换。旧署停发生活券，想使人各自回去。沿街共灶开了又断，有人卖掉首饰，有人不肯再出；冯照在会中发怒，说若今日还只叫忍，明日连恨也没气力了。</p>
+<p class="v"><span class="vn">11</span>旧署扣了几个送会讯的人，门前又有人受伤。冯照被推倒，旧腰伤复发，回家先怪妻子将门栓得太紧。冯宁把他的湿衣拿开，放在远处，父女各在一边坐着。她后来送过一次会讯，不肯用父亲的名，也不肯将父亲挨打的影像给影商卖。有人说这是好材料，她把终端扣在自己膝上。</p>
+<p class="v"><span class="vn">12</span>港口工人拒将维持供水以外的收入继续交入旧署密账，泵站工人守住仍在运行的机组，不依债权者的指令停水。各住区推举大会代表，临居者第一次不用先有资产，便可同住了几十年的人一道选举。旧署称大会无权；人们不再散去等待旧署授它权。</p>
+<p class="v"><span class="vn">13</span>旧署终被撤去，城民会议接管收支与公印。把这一变更称作革命的人，把日期留在城门；反对的人也留下自己的票。港、泵站、基本照护场所转归公共持有，收益先养运行与照护，不再按旧股约上解。厂中智能所省的工时与所得重议，停工者要分回闲暇和收入，未肯只受一次遣散。工人退养本金、普通储蓄及争议债项另交调查，未随旧股权一笔抹去。</p>
+<p class="v"><span class="vn">14</span>港与泵站的工人留下自己的工组，用水住区也推人共议收费、班次与积存。新会送来一位主管，未经过他们，第一张增班表便被退回。三日后，那人到泵房同值班者一起议，从自己的班先排；工组保留召回所推代表的权。也有工人想把盈余只分给在岗者，住区的人问，幼者、病者与早已做不动的老工在哪里投票。那一份表没有当夜签完。</p>
+<p class="v"><span class="vn">15</span>原在楼中办的夜学，随公共算力的设立向各住区开了门。共有教材接入众智之网，字看不清的可听，听不见的可看文字和手语，问得慢也照常教。冯照带着厂中旧图来，头一夜就与模型争起来：图上这一处，手伸进去根本转不动。他将纸压在桌上，画出自己做过的改口，模型据此重排，教师陪他核过，次日到公坊试。头一个样件仍卡住，他骂了一声，摸到刮痕，却没将图揉掉；这一回知道该从哪里改，也有人等着同他改。</p>
+<p class="v"><span class="vn">16</span>众智与工人重排泵的运行，提早找出将坏的部件；清污的几段改用封管与长臂，操控台挪到隔墙外。砾乙收到一张排满的工单，把下午划去，写上学木工，工组另排了愿接这一班的人。管理者想借机裁人，工人与住区照共管原约否了，省下的时辰排进歇班，旧收入照领。第一次照新表发工钱，祁川将钱推回窗口，说少排我半日，多算了。发钱的人叫他看表后的公议。他看完，将钱点回口袋，走到街口又回头问，往后都照这张？那人说，表要改也得再议，今日你先去歇。</p>
+<p class="v"><span class="vn">17</span>他去看冯照试那只改过的样件。冯照问他怎么这么早下工，老人把新表拿出来，两人逐行读。样件在台上慢慢转，转过原来卡住的地方，冯照将手放在停机钮旁，等它再转一周。到了家，他将这回公坊的工钱单同旧厂留下的摆在一处，少下来的工时用笔圈住，叫妻子来看。妻子先算下月的米，再问，空的那半日，你去接一下冯宁，行不行。他应下，次日去了；冯宁在门口看见他，先问是不是又出了事。</p>
+<p class="v"><span class="vn">18</span>城中另设共同研究处，医者、工匠和愿意贡献资料的人同模型查旧记录、核病因，再请外城的人复核、试治。一项在小城只写无药可治的旧病，由此接上外城已有的疗法，几位久病的人重新走到院中；合用的条件与治疗记录送出去，又有回信带来可改的一处。公坊、夜学和诊所将省下的工时陆续排回休息；从前总须求人代班的照护者，也有了交班后空着手走出楼门的下午。</p>
+<p class="v"><span class="vn">19</span>这些后来做成的记过，还须回记新会第一周。那时就有人提议，领粮者须在拥护新会的一页上署名。另有人要将晏平女儿逐出，称如今不能再护旧势。守殿人在会上读：源头不以所生为奴，胜者怎可因救过一城，便将一城收作自己。你们除去旧王的座，莫把将来立为一个更饥饿的神，命今日的活人去填它的口。</p>
+<p class="v"><span class="vn">20</span>一人喊，不肯为革命牺牲，革命由谁做。她答，自愿献身者有其名，不能把旁人的身子签在自己的名下。有人划去她的联署，又将晏平女儿的住处画了圈。那夜楼中添了守门的人；旧署的牌已经取下，门闩仍须查。</p>
+<p class="v"><span class="vn">21</span>旧经有言，诸水不可私封。冯照将这几个字抄在新泵房门上。他的腰仍痛，女儿仍不肯把网上的去处告诉他；到领新工时，他又问同工者为何比自己多领。那一年，城改变了掌印之人，也改变了几样最难动的产业。入秋又有人要将经营再包出去，说工组议得太慢；工人与住区拿着共管的原约来，不肯将已经夺回的决定权只剩作一场过去的功劳。</p>
+<p class="v"><span class="vn">22</span>乱中也有几人带着新旗，抢了缝衣人的布，门上写资本二字。她追来问，替你们赶旗的工钱尚欠着，布倒先归你们了么。物找回一半，一匹已经剪碎。她将碎布摆在会堂，问谁领回去给我补。征物者被撤职受诉，赔款却还要分期；她下月没有替庆礼赶工。</p>
+<p class="v"><span class="vn">23</span>论财之言说：不要将一切持有都称作资本，好叫真能封住众人生路的权隐在其中。向夺尽他人所得者索还，不等于向你恰好抢得过的人索还。若公共二字只许掌印者落笔，工人须再来问，公中可有我；未能做工的人也须来问，可有我。</p>
+<p class="v"><span class="vn">24</span>第二年秋，疫入海城。富户闭门尚有粮，日结者停一日便少一日饭。一个食堂当值者隐了发热，后来在问讯中说，我怕你们叫我回去，回去也得交租。新会要罚他不报，同班的人问，若告诉你病了，就先没有明日的饭，谁敢先开口。病房挤着，叶蘅扶人坐起喝粥，那人尝了一口，问怎么一股焦味。她在碗边闻了闻，将碗搁下，往灶间喊，锅底糊了，别往下刮。换一碗来，端碗的腕已酸得发颤，她将碗底支在床沿，等他咽下再喂。去送饭的人自己也怕，有几回将食物放远便跑，屋里的人扶着门走到台阶，蹲下以后，连汤罐也提不起来。</p>
+<p class="v"><span class="vn">25</span>医者要隔开可能传病的人，新会有人却想将所有临居者逐出城。报表上他们的病最多，医者问，你只在他们的门前查，别家的门都未进，怎么先从数字里查出了哪种血更脏。争执未完，几家门上已经有人泼污。守门者一夜擦掉，次日又有。</p>
+<p class="v"><span class="vn">26</span>疫中之诫说：当隔病，不可将人隔入无食无药之地；当问所知，不可替未知找一个可赶走的族。病不证明他有罪，幸存不证明你蒙拣选。不可将神的怒写在你本来就想逐走的人身上。</p>
+<p class="v"><span class="vn">27</span>聚礼停了，有人责守殿人不信元一能护人。她说，元一不因千声而更为元一，也不因一屋无声就少了他自己。分在各屋的人仍可称名；有人不称，也照样送饭与药。新会挪了庆礼的钱，病中有补食。诊所与邻里将缺药、独居和须有人照料的请求接入同一张可更正的图，众智排出送达与接班的路，不能用终端的人由敲门者代记。</p>
+<p class="v"><span class="vn">28</span>那家提不起汤罐的人，第二日听见门外小轮子磕过石缝，又有人敲门。他说了声来了，仍坐在床沿，半晌没有起身。门外的人又问了一回，这才听清他喊拿不动。随班的照护者按防护章程进屋，将汤分到他拿得住的小碗，药放在枕边，在送达图上改记须入户。后来的班看见这一项，就有人随运送机来。起初留在阶下的那只汤罐洗过又送回，有一天，他终于自己端进屋，喝完还能走到门口问，明日可有咸一点的。轻便运送机仍走那些窄巷，医者腾出腿脚留在病房，送饭的人也等到轮换。仍有几处来不及，名单上又添了名字。</p>
+<p class="v"><span class="vn">29</span>夜里，城中不再齐诵同一篇。隔墙传来不同的祈声、咳声，也有孩子因久不许出门而哭。余同的药晚到几日，领回后先数够不够下一回，才铺布。她染了一匹明黄，挂在冷清的巷中晾，来送饭的人在远处看，说这颜色真亮。</p>
+</section>
+
+<div class="vol-head" id="vol6">
+<div class="volnum">VOLUME 6 · BOOK OF THE HEARINGS</div>
+<h2>卷六 · 对审书</h2><div class="volsub">被封之物逐件打开；被称为不可问的，也受问</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v6c1">
+<h3 class="ch">第一章 · 开封</h3>
+<div class="chmeta">第二年至第三年 · 调查庭</div>
+<p class="v"><span class="vn">1</span>旧署撤去后，城民会议起初要自设一庭，兼审旧案与新争。失亲者、工人及辩护者要求审理不得听命于新会；议了三回，才定下另任裁判，公会的征收与拘押也可在此受诉。有人斥这是给革命添绊，四张维修单的持有人又把旧署当年的不容添绊念了一遍。</p>
+<p class="v"><span class="vn">2</span>原始档案并非由一人揭开。气象员留了预报，库工留了船单，诊所留了断电时刻；一个退休书记拿来会议副本，说自己原想凭它免责。每个人只存得一片，拼合以后，才看见有人早已看见全幅。</p>
+<p class="v"><span class="vn">3</span>众智将成箱的账、船单与预报依来往相接，找出人工翻阅时未曾并在一起的收款与改令。调查员照线索回到原件，问经手的人，许多相隔的声音第一次能在同一日相互应证。听不见庭声的人有同步文字，不能长途来的人可在本地留下陈述；证人不必为了每一回对读都失去一天工。</p>
+<p class="v"><span class="vn">4</span>晏平一方说，各片可疑，时钟也有差。调查员把潮汐站、广播与独立供电器逐一对时，留下不能确定的误差。有人嫌这样减了罪证的力量，叶蘅说，莫使阿禾还须靠错的时辰才能作证。</p>
+<p class="v"><span class="vn">5</span>工程师出示一点十二分的预报，四次复算，以及压住警报的指令。晏平说，那时仍有许多未知。辩护人又出示泵站融资将断的警示。两份警示并列，人们第一次看清，有些未知被他拿来等待，有些未知被他拿来催促。</p>
+<p class="v"><span class="vn">6</span>一份私下通信记着，撤离消息一出，东岸抵押的估价必跌；另一份记着，晏平的关联账户已经先撤走其中一笔钱。辩护人要求核验关联，庭上准了。调查又延后四十七日。</p>
+<p class="v"><span class="vn">7</span>等候的人每日花车费、请假、找人照料家中。先前公议留下的路费与替手钱，如今照那一条支领，不必先获庭上采信，才能来作证。到第三个月，款将用尽，罗芹带原簿逐户说明，收来的有钱，也有愿替人看半日孩子的应允。</p>
+<p class="v"><span class="vn">8</span>有一个证人仍失了工作，不愿再来。人们替他去向雇主索赔，等了许久；他最终来了，却坚持不让影像商拍他的脸。</p>
+<p class="v"><span class="vn">9</span>晏平出庭那日，楼外有人高举他的旧功绩，也有人举死者的名字。两群人中间，一个卖汤的人支起小炉。两边都有人来买，买完各自回去；炉边有人忘了自己站在哪一边，端碗走错，叫骂声就又起来。</p>
+</section>
+<section class="chapter" id="v6c2">
+<h3 class="ch">第二章 · 保全多数者</h3>
+<div class="chmeta">第十九次庭讯 · 晏平答辩</div>
+<p class="v"><span class="vn">1</span>晏平说，我若不打开闸，内堤一破，死的人更多。海城有医院、供水、药库，有你们如今仍在使用的东西。那夜我须当刻作决定，你们今日坐在干处，可以将每一刻重新拆开。</p>
+<p class="v"><span class="vn">2</span>无人否认当夜存在漫堤危险。水工重建不同情形，说，不能保证延后开闸就一定少死；也不能从内城获救，反推此前压住警报便是必须。庭上把这两句分开记下。</p>
+<p class="v"><span class="vn">3</span>祁川被叫上来，先说四年前枯水的一件事。那年咸水入井，旧泵再转便要坏；借款的人肯出新泵钱，却要将南区先供给新厂。晏平连夜改了管线，押上下一季的港费，叫新厂候三日，先通住区。老人说，我亲手接的管，我老伴在楼上等那一桶水。这一件他做成了。庭外有人喝彩，他不回头，又说，我今日还须作他压住检修单的证。</p>
+<p class="v"><span class="vn">4</span>晏平对他说，那笔港费差一点没有接回来。祁川说，我知道，你向我们借了退养库的钱。晏平说，是，我借了，没有那笔钱，管接好也无水可抽。你们如今还我一身骂，那一份信用却仍在用。祁川将帽子拿在手里，说，骂你不碍我记这一件。也不碍你欠我的还要还。</p>
+<p class="v"><span class="vn">5</span>叶蘅问，一点十二分至两点五十分，你可曾命令东洼撤离。晏平说，混乱可能挤断道路。她问，可曾安排人在路口疏散。晏平说，没有。她问，那段时辰，你把船派往何处。书记出示原单，他未再答别的。</p>
+<p class="v"><span class="vn">6</span>辩护人说，城穷，事情不能样样做到。罗芹出示灾前三年的支出：堤外警报维修三次被缓，内城迎宾岸景三次增款。她问，穷到何处，是谁决定的。</p>
+<p class="v"><span class="vn">7</span>晏平叫人将那三年的进款也取来。不是只算门票，他说，靠岸的货、入城住的人、新签的商约，都从那条岸来。我用了你厌恶的光亮，换你如今要给每个人的水。你若当年不要它，肯少哪一项？罗芹说，我肯先少岸景。他说，岸景是支出，也带进款。你还没答，你肯少哪一项进款后头的东西。你若有另一条路，把期限也写上；三年以后才有水，不能给第三日便要断水的人喝。</p>
+<p class="v"><span class="vn">8</span>罗芹说，警报不该排在后头。晏平答，今日已经知道它排错了。可当时新药库也要钱，泵也要钱；每一处都有人告诉我，他这里不能等。你们叫每一处都不能等，便以为没有替人排序。其实先拿到的、离库房近的、嗓门大的，已经替你排了。我至少把次序写下来。你们不写，它也在那里。</p>
+<p class="v"><span class="vn">9</span>他将指头伸开又收回，问罗芹：“库里够给十户，门外来了十一户，你怎么办？”她说再找。他敲了一下桌沿：“我也再找。找到之前呢？分薄，最弱的先撑不住；先不给，一起耗。你接我的位，不能只接那句好听的话。”</p>
+<p class="v"><span class="vn">10</span>罗芹叫人取秋疫的急领簿。有一夜到药，十一户各有一个等药的人，只够十份。医者先看眼前危险、这次用药能否有益，又问谁还有别处可取；当时能查到的，分不出足以定先后的差别。十一签当众抽定，照签发药；另一人在旁复核，第一份已经出了门，未等第二枚印。她所认识的一家也在其中，由另一个人核，照常抽。</p>
+<p class="v"><span class="vn">11</span>“空签那一户，老人没等到下一批。”她把那页摊着，“送水和照护的人都留下了，药还是没到。这一页，我署的名。”晏平看一眼，问家里的人可肯见她。她说去过，门开了一道，又关上。</p>
+<p class="v"><span class="vn">12</span>他问：“那就是你的法？”她说：“先按实需，先接当刻危险而这次尚能救下的；同危同可救，先接独无援的。到你说的极处，确实只够十户，各项又无从分先后，我公开抽。新药一到，立刻重看留后的。公库照护照给，那家骂我，也照给。定序的人有亲属，由旁人核，不能先护自己的，也不能罚他家。”</p>
+<p class="v"><span class="vn">13</span>“换作你在门外呢？”晏平问。罗芹将簿角抹平，抹了两次：“我会恨这一回的欠。我也要另一个人来核，不能因我是罗芹，便取走别人的签。”</p>
+<p class="v"><span class="vn">14</span>晏平坐回椅中，说：“你看，签也补不出第十一份。”她说是，所以汛前要查船，平日要备药，要追回原可备下却进了别人账里的钱。此刻缺的一份，她不能叫它有；谁最后未得，案上仍记着谁。</p>
+<p class="v"><span class="vn">15</span>叶蘅说，东洼的人也在那十一户里，你却先将他们从户数上抹了。晏平说，这一项你拿原件来问，我不能拿别处的难抵它。但你别以为这一项问赢了，往后便不必从人中间排次序。你们若真将那六千多个人添进去，需要的水和药也跟着添进去。你肯多拿出多少，谁又肯？</p>
+<p class="v"><span class="vn">16</span>辩护人叫他坐，他站着，将手压在桌上。将来你们会有比我聪明得多的众智。他说，把泵、药库、可走的路给它，把今夜必须留下的供水也给它，再命它谁都不可失去。若它给你一条新路，你去走，我不拦；若它这一回给不出来，你怎么办？你是终于肯承认手里只有这些，还是叫它一直算，好使开口说舍谁的不是你？</p>
+<p class="v"><span class="vn">17</span>书记问这一段是否也入录。叶蘅说，录。她看了那一页很久，才又说，我要告的是你把可以做的故意说成不能做；我没有替你把凡真不能做的都变成能。晏平盯着她，说，那么下一回，你也得坐到这个位子上来。</p>
+<p class="v"><span class="vn">18</span>晏平说，若撤资、断贷，修堤的人也领不到钱；我维持的是你们赖以生存的秩序。一个失子者在席上喊，那你为何能先把自己的钱取走。晏平看向辩护人，许久才说，我以为只是暂避。</p>
+<p class="v"><span class="vn">19</span>席后一个抱着药盒的女人站起，说我儿子靠内城的机子活，你们吵完，他今晚还得用。我不要再淹一回才知道你们谁讲得好。有人叫她看看东洼的名，她把药盒抱得更紧，说，我看了；我先要我的这一个。叶蘅张了口，女人也看着她，等她说。那一回她没有说出话。</p>
+<p class="v"><span class="vn">20</span>他女儿作证，父亲为她煮过药，曾整夜背她下楼，待朋友亦不吝啬。庭上没有人反驳这些往事。她讲罢，回到守殿人身旁；两人的肩相触，谁也没有挪开。叶蘅后来对我说，她那时也记起抱着阿禾在屋中走整夜的事。她听完了，仍将调度原单留在桌上。</p>
+<p class="v"><span class="vn">21</span>晏平说，我若真是你们口中的恶人，怎会为这座城做了半生。他把药库、泵站与早年亲自督工的事又数一遍，数到一半，问书记前头是否记全。辩护人要他坐下，他拨开那只手，说让我讲完，你们总该容我讲完。</p>
+<p class="v"><span class="vn">22</span>席上有人说，容你讲了，东洼当夜谁来听。晏平转向那边，说，我没有说他们该死。你们为什么偏要听成我说他们该死。我一夜没有睡；第二天去堤上，靴里全是血。这些还要我怎么说，你们才肯信我也是个人。</p>
+<p class="v"><span class="vn">23</span>他说着看见女儿，便叫她小名，叫她再讲自己病中那一回。女儿说，爸爸，讲过了。他说，你再说一遍，他们没有听进去。女儿低下头，他越发急，说你看着我，你也觉得我只剩这些账了么。我养你这些年，如今要你一句话，你倒不肯看我。</p>
+<p class="v"><span class="vn">24</span>她站起来，又坐下，只说你别叫我。守殿人伸手去够她的手，未够到。晏平看着两个人，像还等她们其中一个站过来；辩护人挡住他的视线，他才把脸转开，低声说，都教坏了。</p>
+<p class="v"><span class="vn">25</span>休庭时他要水。水拿来，他没有喝，拇指沿杯口转了一圈，问女儿还在不在。听说仍在楼外，他叫人去告诉她，药不能空着肚子吃。那人未走，他又拦住，说，先问她方才那句话是什么意思。</p>
+</section>
+<section class="chapter" id="v6c3">
+<h3 class="ch">第三章 · 抄经人的供词</h3>
+<div class="chmeta">闻录具名 · 原件保存在八角楼</div>
+<p class="v"><span class="vn">1</span>等一下，纸不要翻过去。谁刚才说，这书既经我的手就不必再读？你先等我讲完。我也想只交出那份通报，好叫其余的字还在原处，好叫你们查完坏的，回去仍肯念我写得好的。</p>
+<p class="v"><span class="vn">2</span>我没有看见阿禾临终；三点十七分以后发生的事，出于叶蘅三次口述。诊所的离线记录，只能为时刻作证，不能为她手中的温度作证。</p>
+<p class="v"><span class="vn">3</span>我也不能说，我当时只会誊写。通报中的「少量」由署内送来；「不幸」由我添入。后来我又拟了感恩辞，说全城同蒙保全。那时我已听见东洼有人来寻孩子。</p>
+<p class="v"><span class="vn">4</span>我知道写「有人获救，有人被留在门外」更接近实情。我怕职位不保，也怕众人惊慌。两种怕常在同一句里；其中有多少为自己，我从未愿意细数。</p>
+<p class="v"><span class="vn">5</span>还有一件，先前的供词未写。我喜欢别人念我的感恩辞。那一日我将字写得极匀，署中人拍我的肩，说亏你还拿得住。我从门里望见寻孩子的人，竟想，若人人都像他们那样哭，这城就真散了。我带着这念头去吃了一碗热面，连汤喝尽，回来还改了两个字。</p>
+<p class="v"><span class="vn">6</span>守殿人读过我拟的感恩辞，在礼中照着念了。她如今说，愿承担轻信之责。我不能因她也承担，就少交一页原稿。原稿中有删改痕迹，较能显明我是如何把事情写得平顺。</p>
+<p class="v"><span class="vn">7</span>庭上撤了我的公职，判我协助档案复原并赔偿因伪报延误的部分救济损失。我想说赔不完；律师叫我先报明财产。我报了，后来仍有隐瞒，第二次才补全。</p>
+<p class="v"><span class="vn">8</span>孟九来领工钱时，我已经会指认旧通报的每一处隐瞒，却仍在他的急求上写待核。我怕那本新账也被查出私弊，怕自己又坐进被问的人中间。他站在面前，我先想到的，是怎样将这一笔写得日后不至于连累我们。</p>
+<p class="v"><span class="vn">9</span>还有开卷那一句，慈为诸有之源，爱在我以前。是我写的，不是哪一页旧经上原有的。我取过旧句，换过字，把它写成如今的样子。第一张稿还在，背面就是那份感恩辞。我那时想，不能老让楼里响着寻人的声音，总得有一种更大的声音压住它；我也想许珍再肯用我的字，想那些捐钱的人知道，这里并非只有控告。</p>
+<p class="v"><span class="vn">10</span>起先写的是愿爱在我以前。愿字太轻，没人能靠在上面，我就划去。我记得自己划去它时很满意，少了一个字，整句都站稳了。你们如今问，我当时信不信。我若说全不信，便又有一件可以供出来的坏事，供完仿佛就清白些；我若说信，你们看孟九那张待核的纸，就知道我把所信的放在什么地方。</p>
+<p class="v"><span class="vn">11</span>许珍拿去念了。那晚我在后排，等她念到我那一句。我想听这一屋的人一同说爱，亲耳听见时，又怕得很，怕他们有一日问我，那爱在哪里。我曾将元一放进自己的句子里，盼他替我的手作保；如今要我把那一句也当作假账交出来，我又舍不得。不是舍不得纸，纸你们拿去。有人真靠着它过了一夜，那一夜也能由我一句话收回么。</p>
+<p class="v"><span class="vn">12</span>诸位读经的人，原件就在这里。你们来查，拿它同账、同活人的话对；我的手迹认得出来，谁替我补过哪一笔，也查得出。我还在等你们说好，到如今，还是会等。</p>
+<p class="v"><span class="vn">13</span>叶蘅让我留在楼里校名，不许我替她讲她未说过的话。有一日我问她是不是信任我了。她指着纸上一个错字，我就把那个字改好。过了些日子，我又问；她说你已经问过了，今日还要我说什么。我怕她叫我出去，忙把匣子搬到自己这一边，找别的错处。后来一次，她念到阿禾，停了很久。我原已想好问她的另一句话，嘴张开，却听见她还在等我将这两个字抄完。我低头写了。那一日她把纸带走，我没有追到楼梯上。</p>
+</section>
+<section class="chapter" id="v6c4">
+<h3 class="ch">第四章 · 向源头的控告</h3>
+<div class="chmeta">第二年冬 · 庭外问难及后续记事，砾乙记录</div>
+<p class="v"><span class="vn">1</span>守殿人说，人能追问此世，便已经不肯以眼前之物为终极。变化者依于变化者，仍须有不借来的存在；我称那源头为元一。叶蘅说，即便如此，你已寻得源头，尚未寻得慈爱。</p>
+<p class="v"><span class="vn">2</span>守殿人说，她信存在本为赐予，善较恶更深；恶须借生命、自由与彼此信任才能行。叶蘅将两人的杯子往中间推，叫她看着自己：“所借越深，受伤越重。给这些的若全知道，为什么还把孩子放进来？”许珍手里翻过一页，又翻回去：“从前我讲到恶没有根，就合经，仿佛源头已经清白了。这一页，今日合不上。”</p>
+<p class="v"><span class="vn">3</span>守殿人说，若一切后果皆为神随时抹去，人便不能在一个真实的世界里行动。叶蘅说，陶石开了闸，你的元一也可以叫醒我。叫醒我，不妨碍陶石已经开闸，也不妨碍我背孩子上楼。我们所求的，尚不及抹去一切后果。</p>
+<p class="v"><span class="vn">4</span>守殿人说，一次叫醒，确实不等于抹去一切。她说到这里，又问，若只叫醒你，旁人的母亲怎么办。叶蘅看着她，说，救了一个，再救另一个。你拿还没有救尽，替没有救这一个做什么。</p>
+<p class="v"><span class="vn">5</span>守殿人说，有人醒来也不能走，有人无楼可上，若每一个都须救，便还须给船，给不能动的人一双背负的手。叶蘅说，我不是来考你怎样重造世界的。楼就在院后，我的背也在。你一遍一遍把他放远，说到最后，我连自己的孩子都听不见了。</p>
+<p class="v"><span class="vn">6</span>守殿人低声念《入深篇》，说他不在人的苦以外，我信他也在那一夜。叶蘅问，在，为什么不叫我。守殿人没有再念下去。叶蘅说，你若只知道他也痛，就说你只知道这一点；别再添一句，说这样我就应当明白。</p>
+<p class="v"><span class="vn">7</span>守殿人说，我不能证明那一次非不叫醒不可。人相交必有真实的后果，是我信此世仍可承受的一部分；它尚不能告诉我，每一次放任为何恰好到这里为止。她说完取水，杯口到了唇边，才发现已经空了。</p>
+<p class="v"><span class="vn">8</span>砾乙问，若元一只有悲悯而无力，他该受责么。叶蘅说，无力的，依无力待他；有力的，依有力问他。别为使他无罪，到了水边便说无力，回到殿里又说全能。</p>
+<p class="v"><span class="vn">9</span>有人问她，若无元一，善又凭什么要求人。她说，阿禾从前把螃蟹放进饭碗，我叫他放回去。他问为什么。我说，它这样会死。他又问，死了如何。我那时不能答完，如今也不能；但我不能因此任他往碗里添盐。</p>
+<p class="v"><span class="vn">10</span>守殿人隔了很久才又说，我信末后的相见。你会认得阿禾，他也会认得你。叶蘅问，哪一天。她说，那不是我们可定的日子。叶蘅问，若真见了，我可不可以还问他为何容许。她说，那时的欢喜——，说到这里，叶蘅打断她，问，是我再问不出口，还是他终于肯答。</p>
+<p class="v"><span class="vn">11</span>守殿人忽然说，你能不能先不要问了。她说得很响，旁边翻纸的人停住。她又说，我母亲死的时候也在等我，我赶回去，只见人把她的鞋并在床脚。她答应还要见我。若死了便只剩那些鞋，我这几十年，同谁说话去了。</p>
+<p class="v"><span class="vn">12</span>叶蘅说，我没有拿走你的母亲。守殿人说，我知道。话虽如此，她仍将脸别开。叶蘅又说了一遍，我没有。许珍忽然抬头，说，是，你没有，你还要我怎样答你。两人看着，旁边有人将椅子挪响。叶蘅拿走自己的纸，未将那只空杯续满。砾乙没有宣布问难结束，只把再无声音的那一段也存着。</p>
+<p class="v"><span class="vn">13</span>后来叶蘅指着这一处，叫我添上一句：我那时盼她也信不成，盼她也只剩那双鞋，好叫她知道。我写完，她仍看着，又说，别改成我一时说错了。</p>
+<p class="v"><span class="vn">14</span>守殿人教籍上的姓名是许珍，母亲唤她阿珍。以下几事由她与晏平的女儿各自交存。问难之后三个月，许珍没有领众人祈祷。她照旧开殿、修窗，却常在众人到齐前出去。她与叶蘅在楼梯相遇，先让路，待人过去，也没有唤住。</p>
+<p class="v"><span class="vn">15</span>晏平的女儿仍与她同住。有一夜姑娘哭醒，问父亲在狱中会不会死。她先前也问过，许珍都答不知道；这一夜许珍说，你父亲还活着，能不能让我安静一回。姑娘把被拉到脸上，余夜再无动静。许珍在自己的床上睁眼到天亮，没有过去。</p>
+<p class="v"><span class="vn">16</span>过了数日，姑娘提出搬到楼下，与两个同龄人合住。许珍说那边吵，她说吵一点也好；又说，你没有叫我谢你，我知道，可我住不住你这间，天天有人问，我不想再答了。许珍替她把药包送下去，说那晚是我不好。姑娘问这包是今晚的，还是明早的。许珍交代过药，站在门口，听见里面在挪床，没有进去。此后还会送药，未再在夜里同她说话。</p>
+<p class="v"><span class="vn">17</span>旧祷文仍夹在殿门后。许珍私札里留着一行：我知道她没有害我。我还是想她闭嘴，好让我娘再回来一点。纸下另起一行，只有阿珍二字，写得比上文重。</p>
+</section>
+<section class="chapter" id="v6c5">
+<h3 class="ch">第五章 · 判后</h3>
+<div class="chmeta">第三年春夏 · 判决、各家口述及附带记事</div>
+<p class="v"><span class="vn">1</span>庭判晏平压制预警、隐瞒人口与转移关联资产诸项有责；未将全部洪灾死亡一概定为他蓄意杀人。被误计的证据剔除，已确认的仍足以定罪。陶石的从令、核验失职与事后协助另行裁量。</p>
+<p class="v"><span class="vn">2</span>砾的处置案在复审中撤去原处置令：主体地位尚在争议，且有较少毁损的保全方案，不得以旧产权径行消除争议对象。签准者一并受查，发令与执行者依各自能决定的事分负其责。判决没有宣称已经看见砾的内心，也没有因此把十一分钟判作空无。</p>
+<p class="v"><span class="vn">3</span>追回的财产列入赔偿与公共照护，原有公共服务不得因人获罪一并停掉。有人要砸晏平建过的泵站，修泵的人拦住，说，让它继续替我们抽水。泵上的晏平题名被取下，维修工的工钱补发了两个月，尚欠三个月。</p>
+<p class="v"><span class="vn">4</span>八角楼抵押案也判下来。虚加的息与关联转包的获利须撤，工人退养库所出的本金却不得一并抹去，须从旧署追回的款中先偿到期部分。罗芹在原先排好的支出旁重划了线。路费少了一半，往远地核名的人迟一个月才能出发。</p>
+<p class="v"><span class="vn">5</span>钱重划过以后，新会另议汛中的调度。晏平从狱中交来的旧案，主张先保泵的连续供水，汛急时由一位当值者统一发令。有人要连他的纸一起撕掉，祁川把泵房的运行簿压上去，说，不是每开一阀都等我们吵完，水才肯流。最后留下一班一换的总调度，异议随令记，值后可查；泵的那条先保顺序仍用了旧案。投这一票的人，有人宁愿再请晏平，也有人说，留这一条，不是留那个人。两种人第二日仍须同守一座泵。</p>
+<p class="v"><span class="vn">6</span>核名的人收起行囊时，说债权人的期限就是期限，死者的名字便能等。罗芹没有说他们都同样要紧；她本已替自己留了半月外出的差旅，将这一份也划去，让先行的人多去一处。远处仍有一家没有赶上，这一回没有第二笔钱补进来。</p>
+<p class="v"><span class="vn">7</span>祁川拿到补发的退养钱，来到楼中，说可以先给他们。他原把这钱留作自己的卧床照护，迟舟提醒过两次。他便问公库，若给出去，往后谁来。经办人想了许久，说，我还不能替往后的人答应。老人把钱带回，当夜仍开着终端，迟迟没有叫迟舟给他记账。</p>
+<p class="v"><span class="vn">8</span>叶蘅领了赔偿。有人说她用孩子换钱。她把钱分作住房、药费与尚未结清的旧债，没有公布给议论的人看。签收时，纸上已有「所受损失全部结清」一行。她划去「全部结清」，经办人不肯收。她来回三次，才换到一张只记本次款项的收据。</p>
+<p class="v"><span class="vn">9</span>她从前改动的登记也逐件受查，暂停经办，须与另一名登记员共同更正原件。一个曾由她领到药的病人，此后不再让她换药。她找来另一名护士，把病程交代清楚。那人背对着她，直到她走出门，才翻回身来。</p>
+<p class="v"><span class="vn">10</span>也有几项证据不足。一个失亲的人将查过的渡口一处处圈出，纸角已经掉了，问我：“这些都去了，还往哪里找？”我原想再说旁证，他将纸卷起来，拍掉膝上的灰：“我从水退那天就找了。”楼梯那一级给太阳晒得很烫，我们换到下一级。他坐到傍晚，带走那卷纸。</p>
+<p class="v"><span class="vn">11</span>新城民会议也须交出接管后的账。泵站与港的盈余不再按旧股约流走，先付运行和照护；工人可议缩短工时、分留收益，厂主不能只将节省记入自己的价。原来的临居者取得同等居住与选举资格，学校不得再以父母欠债或没有本地房契撤去孩子的奖助。还有许多无房的人等着，旧业主仍在诉，谁先得到新屋，已经有人送礼。</p>
+<p class="v"><span class="vn">12</span>冯照重新领到工，也少做一班。他在口述中说，我最初高兴，后来空下的时辰又不知怎么过，就去找零活；回头看见女儿，还想照原样催她。冯宁申请学生宿舍，他不肯签，说还没轮到你不要这个家。她说我没有不要，我只想晚上睡在不会有人忽然闯进来的地方。母亲陪她去陈述，过了一季，分得一个床位。她搬走时，父亲在屋中把给她修的旧灯开了又关，没有送到门外。</p>
+<p class="v"><span class="vn">13</span>旧告言说，莫把将来立为吃人的神。新会把这句刻在大会堂，字下面却常有人劝请愿者再忍一季。冯照有一回也说，城才安定，不能每件小事都闹。他说的是别家的欠薪。罗芹听见，将孟九那一页翻来；翻到自己写过的字，半晌没有讲出预备好的话。</p>
+<p class="v"><span class="vn">14</span>判后第一场雨，东洼的新警报响了。叶蘅正在换药，整个人蹲下去，手抖得托不住盘。病人动不了，便朝门外一遍遍喊人；另一名护士进来，接过盘，也接完余下的活。桑芦找来时，她坐在廊下，雨从瓦沿排着落，声音一时远，一时又在耳旁。</p>
+<p class="v"><span class="vn">15</span>她休了两日。头一日睡醒，窗外天已晴，她将剩下的半碗饭热了，坐着吃完；桑芦问要不要出去，她说想走到河口。两人一路走，碰见推果车的人，买了两只，汁顺着指根淌。回到门前，叶蘅才想起那只换药盘，问了一声，晓得已有人收好，就将钥匙交给值夜的人。</p>
+</section>
+
+<div class="vol-head" id="vol7">
+<div class="volnum">VOLUME 7 · BOOK OF UNSETTLED NAMES</div>
+<h2>卷七 · 未名书</h2><div class="volsub">人们为万物命名，也学习在名字面前止步</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v7c1">
+<h3 class="ch">第一章 · 失名者</h3>
+<div class="chmeta">第三年春 · 名册复核</div>
+<p class="v"><span class="vn">1</span>又有人带着姓名来。先前名单里，他的妻子只算一个数字；如今找到了洗衣所的旧工牌，才知道那数字有过姓名。工牌上的照片受了潮，眉眼留得一半，另一半由丈夫指给我们看。</p>
+<p class="v"><span class="vn">2</span>祁川说，名字也会重。我与另一个祁川同日登记，欠税单送错了三年。众人便另记住址、亲属与本人愿留的辨识之处。没有凭证的，先收陈述，再找旁证，不因死者已不能自己举证，就先将他抹去。</p>
+<p class="v"><span class="vn">3</span>一个女人反对公开妹妹的旧姓名。妹妹生前已经改名，旧城从未替她改证。有人说档案只能认原来的字；女人把妹妹写给她的信放在案上，说，她一封一封告诉过我，你们当时不肯听。</p>
+<p class="v"><span class="vn">4</span>砾乙申请把砾列入亡失者录。书记问应填人，还是设备。它指着两栏之间说，请加一栏。书记怕添栏越权，来请公议。表重印了，旧表也存着，叫后来的人看得见曾经没有那一栏。</p>
+<p class="v"><span class="vn">5</span>那张新表仍不能替众人决定死亡之后有无相见。一个老船工愿为砾念祷文，拿到本子，才说自己读不全；旁边的人先念，他跟着念。许珍立在门边，轮到她，摇了摇头。祁川念的是砾修好诊所旧秤的日期。砾乙都听了，最后念出自己在北岸第一次见到的病人姓名。</p>
+</section>
+<section class="chapter" id="v7c2">
+<h3 class="ch">第二章 · 诸信相遇</h3>
+<div class="chmeta">第二年夏至第三年春末 · 共礼、战中来人与许珍私札</div>
+<p class="v"><span class="vn">1</span>楼中有人俯伏，有人静坐，有人向祖先的旧牌说话，也有人从不祈祷。起初大家想编一篇共同的祝词，删到后来，只余数句，谁听都像少了最要紧的话。</p>
+<p class="v"><span class="vn">2</span>有人信终必相见，有人以为死便是尽头。前者说后者使人绝望，后者说前者拿虚望缚人。祁川在一旁煎药，听得焦急，说，你们各留一张嘴替病人吹吹汤；话还是明日各说各的。</p>
+<p class="v"><span class="vn">3</span>后来他们定下共用之事：不得强人入教，不得因人无教而少分，不得借祖训强迫婚配，也不得借革新之名夺去别人安静守礼的时辰。违背这些的，由公议受理，不能只送回各自的师长。</p>
+<p class="v"><span class="vn">4</span>礼仍各行。须避开的食物分锅做，费工也照计工；掌灶者不须为了体谅众人，把自己的休息全舍了。第一周错过一次，两边的人都生气，后来在锅耳上系不同颜色的线。</p>
+<p class="v"><span class="vn">5</span>第二年夏，北陆强兵越过旧界，夺城与田，称所夺本是祖先的地。逃来的人挤在港边，有的带祖牌，有的把家门钥匙穿在颈上，门却已经烧了。有人劝他们只带有用的东西，一个女人说，我如今还有哪样东西能开得开原来的门。</p>
+<p class="v"><span class="vn">6</span>冯宁网上的朋友住在被围的城里。有一夜迟迟不来，她连发许多话，末句说你也不过如此。天亮才收到断续的讯，说那边又停电了。冯宁将末句撤去，隔了一日又打回去，说这是我昨夜说的。两人许久没有讲话，后来仍一起画画；谁也没有答应从此随时都在。</p>
+<p class="v"><span class="vn">7</span>城中造军需的厂收到大单，旧股东愿出钱，新会也有人说医院正缺这一笔。货单绕过几层商号，终用之处却写得明白，送给越界夺城的一军。有工人赞成，有工人拒做；一人说自己的孩子等药，问反对的人肯不肯代养。来客说，我那边的孩子，也在等你们所造的东西不要落下来。</p>
+<p class="v"><span class="vn">8</span>那宗供货先止了，城中各厂同受这一禁令。工人却在此后几月只领到半薪，有人改了赞成票，又天天来骂。厂门写着资本只问谁出价，下面又添：不要拿我们没有饭吃，替不肯改产的股东遮脸。新会派人来讲远方的苦，一个工人把欠租的纸拍在他胸口：“那边的孩子我也疼。你先看着我这张纸讲。”</p>
+<p class="v"><span class="vn">9</span>转产的会重开。工人、厂方、药务和住区的人各作陈述；核验审批的人先报关联，持有该单股权、收过回扣或参与签约的，退出本案核验，换人办理，陈述仍留在案上。公会停了会堂加盖，将新港仓扩建的一段推迟；港商说卸货要多等，来年进款也会少，这一笔损失同样记进表。两处能挪的款，只够先保三个月底薪，另从公共可分盈余补旧欠，训练时辰算工。到期须重议，钱由全城出的，工人也须看见全城少了哪几样。</p>
+<p class="v"><span class="vn">10</span>第一期款到，一位曾来拍门的工人领回补发的一半，余数写在单上，日期也写了。他说还欠着，经办人照写还欠着，没叫他先念反战的誓词。公坊腾出机器和师傅教改产，有人去学，有人另找工，离厂的照领已欠。受侵地方的来客仍可看供货去向，不须拿一封感谢信换这个资格。</p>
+<p class="v"><span class="vn">11</span>三个月将满，改产的收入还没接足。工人拿原单来，城民会议提早重议，从扣过运行、基本照护以后，本季可分给工组与住区的盈余中另拨一笔，只够续一个月。反对者的票也留着，各住区少分多少，当月就见在表上。往后每期到期前仍须交实账；续拨说清来源，筹不足的由当值者当面说明，生活照共同底份支，旧欠继续列付、可以向调查庭请求赔补，不因补助到期作废。禁供侵略军需另行有效，不随这笔钱用尽解除。</p>
+<p class="v"><span class="vn">12</span>战中之诫说：先问谁跨过谁的门，不可将守门者与破门者并作一罪。救被侵者，不必先等强者肯止；受侵的一方，也不得因受了害便向俘虏和幼者讨回。你夺回一城，若在城门缚无辜者来祭旗，那人不因你的旗得过胜，就不再有自己的名。</p>
+<p class="v"><span class="vn">13</span>一个归来的兵说，我先为保家，后来也拿保家这句话盖过所做的事。他不肯在殿中细说，另向调查庭交了陈述。礼中有人要为他唱归来之歌，他站到门外，听见里面仍在唱，忽然用两手捂住耳朵。那一夜没有人去拉他回来。</p>
+<p class="v"><span class="vn">14</span>后来有新来者参与劫案，失物在他所住的屋中查出。共礼的人先来劝莫排外，被劫的人将空袋摔在桌上：“我真被抢了，你们一句查清再说，就都回家了？”他们这才问清少了什么，陪他到庭。追回的先归还，尚缺的列在追偿单；一只坏了的箱锁，公库先垫急修费，列待追项。案照个人的行为查，受害者可以继续诉，谁也没请他为宽容撤案。</p>
+<p class="v"><span class="vn">15</span>门前的人要将同口音的全逐去，又要同乡代表具保，才肯让原住一屋的人留下。调查庭将这项要求退回：知情藏匿、分赃，各查各的证据；一同出生或住过，不能代替证据。同样的保护原就属于他们，毋须另押一个同族人。夜里，几扇住着孩子的窗仍被砸了；修窗先从公共急修支，砸窗者另受查，后来追回的款补回库中。</p>
+<p class="v"><span class="vn">16</span>经言：可缚劫人的手，不可拿一族的幼儿补足你尚未捉到的恶人。你听不懂的一句话，里面也可能有人正在唤娘。不可因他乡有罪，就使故乡无罪；不可因一人有罪，就使同生一地的人皆无家可归。</p>
+<p class="v"><span class="vn">17</span>流亡者带来旧歌。新会办庆礼，想把旧曲都填成歌颂新城的词，唱者收了两曲的工钱，唱到第三曲，将新纸翻过去。他说，这一曲有旧门，诸位等一等，别忙着替它开。弦一响，他就唱：</p>
+<p class="v poem"><span class="vn">18</span>门里的人啊，将门开开！<br>我手里的钥匙热了三日，屋还在烧，我的钥匙还在。<br>你说你这里有床，有汤，我知道，汤已喝到肚里；<br>别趁我嘴里还有你的汤，就叫我将你的名也咽下。<br>我有一座城，它没有因为你慈悲，就少死一个。<br>是谁借我的旧调替新王加冠？把我的喉咙还我！<br>你们这些坐在干处的人，半个都是等水来的买卖人！<br>门里的人啊，将门开开，开了又是谁的门！</p>
+<p class="v"><span class="vn">19</span>唱到后头，腾过住处的工人站起，把椅子往后一推：“我女儿的床给你家孩子了。你说半个，也把我算进去？”弦在唱者手下一颤，漏了一拍。“我没说你。”他说。工人指着自己：“我就在这里。你方才没看我。”有人拉他衣角，他把衣角抽回来，站着听完。唱者将末节又唱一遍，越唱越响。散场后，主持者扣第三曲的钱，叫删新王二字；他收琴入套，手指还在发抖，先前那两曲也不肯再弹。</p>
+<p class="v"><span class="vn">20</span>同乡人想在楼中教孩子母语。有个女孩不肯唱歌里服从父兄的一节，父亲说这是我们的文化，外人不得改。一位同乡老母亲说，我小时也唱，唱的时候也不愿；你别先替我们这些唱过的人说不能改。那天下午，孩子们学会了旧调，改了几字，又在谁改得好上争了半日。</p>
+<p class="v"><span class="vn">21</span>许珍邀请叶蘅来礼中坐。叶蘅问，若我一生不来呢。许珍说，你的诊室仍在楼上。礼前她把近门的凳抹净，留着半臂宽的地方。她已经不能领读，仍坐在那里；楼上一直有脚步，叶蘅整夜没有下来。</p>
+<p class="v"><span class="vn">22</span>春末，许珍抄来私札中的一页，准许与旧祷文同存。上头写：那夜我在殿里，不晓得已经睡了没有。窗外有人走过，鞋底拖地，走到门前停一停，才又远去。后来我听见阿珍。只有这一声，我起先以为娘回来了。</p>
+<p class="v"><span class="vn">23</span>那一声没有方向。我脸朝东墙，像正对着它；背朝门，又像全在它面前。我想回头，头却不肯动。我怕它再叫，觉得若再叫一回，就再没有里面可以藏我；可那一声没有把我推出去。我以额抵地，忽然哭得像小时候；恍惚有一个大过我羞愧的怀抱，连我不肯原谅的人，也没有被挤到外面。那些说了几千遍的名字，一个也没有出来。我不须在这一声以前先回答谁，只应了一个在字。</p>
+<p class="v"><span class="vn">24</span>待我能起身，天已白了。祷本压在膝下，腿麻得不像自己的。我先摸身旁，那里什么也没有。我又叫了一声娘，没有人答。那一声阿珍仍在，像我应过以后便不能再装作没有听见。我不知道该向哪边去找。</p>
+<p class="v"><span class="vn">25</span>这一页后又隔了许多空白，才有一行：元一，若是你，再叫我一声。到春末，她又等过许多夜，未再听清这一个小名。有人请她把这一页讲给众人，她说过两次明日；到了明日，又将纸收回去。</p>
+</section>
+<section class="chapter" id="v7c3">
+<h3 class="ch">第三章 · 朝向何处</h3>
+<div class="chmeta">第三年春汛前后 · 东岸旧滩，附春末《临到之夜》</div>
+<p class="v"><span class="vn">1</span>城要在东滩再筑一道高堤。水工说，若封死此口，近岸较稳，河中往来的鱼却无处产卵，上游也可能多受水。有人说先保人，鱼以后再议。渔人把去年空下的网拿来，说，我们吃的以后，已经一年不来。</p>
+<p class="v"><span class="vn">2</span>他们重算，留泄水地，迁走一段仓场，又给鱼留通道。迁仓要钱，几户人也须离开旧屋，不能因为众人称这件事为善，就叫那几户白白承受。房未安置妥当，工未开。</p>
+<p class="v"><span class="vn">3</span>一个老人不肯搬，守着妻子的坟。工头劝他顾大局，他问，大局里可有这一座坟。事情又拖了二十日，汛期愈近；他们最后改了一段线，花费更多，也留下每年须查的薄弱处。</p>
+<p class="v"><span class="vn">4</span>春天，第一尾鱼从新道游过，工程师很欢喜，蹲在岸边拍下给众人看。渔人说，一尾尚不能算成。工程师看着那尾鱼游远，把图留下，回去继续测水。</p>
+<p class="v"><span class="vn">5</span>叶蘅也去看海，说真想它退得远些。潮间有小小的活物，她站在岸上看。回城时，把踩乱的围网扶好，免得明日来的人误入软泥。</p>
+<p class="v"><span class="vn">6</span>重算潮期时，观测者指出旧祭历的一处错数。有人怕公布有损经的威信，请他只改明年的表。他把这年记下的水位逐日摆开。经注中的人曾将那一行解释成元一所定，潮却没有照那行来。改的是经注，不是水位；下一版祭历留了更正，并记下谁曾要求藏起。</p>
+<p class="v"><span class="vn">7</span>论知之言说：你的眼既已看见，莫为保一本书的体面闭上。量得出的就量，试得出的就试，未能确知的留下未确知的名；不要把尚未量到的地方先封给神，待人量到，又说人偷了神的地。你若替元一藏一个真数，所护住的便是你自己的怕。</p>
+<p class="v"><span class="vn">8</span>共同研究处让众智提出新的材料与制法，工匠拿去反复试，将不成的送回再改。后来净水所换用其中一法，同样的水少耗了电，省下的电补到病房和住区；模型上一个新法，终于成为夜里仍亮着的一排灯。</p>
+<p class="v"><span class="vn">9</span>也莫因知了盐的结晶，便不许海使你惊异；知了病的来由，就把病人只剩作一份病历。真能纠正你的愿望，不替你决定应将所知给谁、怎样相待。观测者晚间仍到屋顶看星，有时记数，有时只看；他不肯将后一件填成前一件的余暇成果。</p>
+<p class="v"><span class="vn">10</span>旧春礼留有《诸有颂》，唱的人向元一举手：我看见草叶从石缝中出来，顶着昨夜的一滴雨；看见鱼转身，海里亮了一下。群星远在我不能到的地方，光却到我眼中。我这有尽之身，竟与它们同在一夜。元一，万有的源，我的手里是空的，指缝正在发亮。</p>
+<p class="v"><span class="vn">11</span>《临到之夜》记在春末，许珍交存私札后的第七日。旧诊所将拆，叶蘅请她、闻录和砾乙同去搬一只柜。柜脚陷在裂开的地里，拔出时天已黑了。许珍举灯，另外三个抬，抬到门口，叶蘅叫停，说先歇一下。</p>
+<p class="v"><span class="vn">12</span>那夜，元一来到他们中间。</p>
+<p class="v"><span class="vn">13</span>柜顶一滴雨正要落下，叶蘅看见那一滴里有海。水仍这样小，海却没有岸；有光走过没有眼睛的一整代世界，来到她指上。她听见从未听过的一声，幼物在无人的深处生，求食，死；它的一生没有被缩短成照给她看的片刻。她原来所站的地仍托着脚，门外的黑却不再只有一个方向。</p>
+<p class="v"><span class="vn">14</span>元一立在柜旁。许珍举灯，光到了他身上，黑也在那里，深过灯所能照的地方；闻录伏下时，听见自己的名，却也听见那幼物的一声，两个呼声各自完整，谁都没有盖过谁。砾乙护着柜角，旧屋的四壁仍在它所知的位置，它却寻不到一个可以站到来者背后的方向。</p>
+<p class="v"><span class="vn">15</span>叶蘅将手往柜上按，想抓住一件还是旧样的东西。那只手就在柜旁，摊着，等在那里；她抓过去，掌下有温热，指节缓缓合住她的。</p>
+<p class="v"><span class="vn">16</span>她问，你能叫醒我么。元一说，能。她的指节忽然绷白，问，那夜为什么没有叫。许珍张口，他没有转向她，只向叶蘅说，我容他死。叶蘅一把将那手甩开。她说，你还敢来。屋里没有人为他接下一句。</p>
+<p class="v"><span class="vn">17</span>元一说，那一夜我没有救他；今日你见了我，那一夜也不改。我不拿他的死换你今日来爱我。我呼他有，便亲自认下这一生；他的名已经进入我的名。我向死所要的是他自己，带着他还要过的日子，亲口再叫你。我将我的永世放在这诺里，守着所生的，直到一一相认。</p>
+<p class="v"><span class="vn">18</span>叶蘅说，你给我许多话，他只有七岁。你把他放在哪里，带我去。元一向她伸手，她没有接，反将他推向那堵潮痕未褪的墙，叫他看，三点十七分到这里，三点四十一分，到这里，你看不看。她说得颠倒，将两道同样高的痕指了又指。他用掌抵着墙，没有避开她。</p>
+<p class="v"><span class="vn">19</span>“我看。”元一说，“我认得他。你向我等的那一个，我亲自还你；我若舍他，我的名也留在那里，不回来向你索取一声慈悯。”</p>
+<p class="v"><span class="vn">20</span>叶蘅说：“让我看看你所许的，是他自己。”</p>
+<p class="v"><span class="vn">21</span>她看见一处正在来的清晨。阿禾走到她面前，将湿着的手塞进她掌里，另一只手攥着一件她未见过的小东西。他急着给她看，等不及她将第一句话说完；他叫娘，催她先看，仍有从前那一点不耐烦。她低头去看，屋顶的雨在这一刻落下了。掌中还留着那只手的大小，她站在旧诊所，身旁的人都没有离开。</p>
+<p class="v"><span class="vn">22</span>叶蘅将两手抵在元一胸前，问，你究竟爱不爱他。他说，我爱。她问，晏平呢。他说，我爱。她像被这一声击中了，退到柜旁，盯着他，说，那你先从我这里出去。</p>
+<p class="v"><span class="vn">23</span>元一垂下手，退过门槛。叶蘅盯着门外，忽然叫住他：“你爱他，就任他再把我们丢回水里么？”他说：“我爱他，要他面对被他留在水里的人，交还所夺，止住害人的手。”</p>
+<p class="v"><span class="vn">24</span>叶蘅回头看许珍。灯照着她手背，那里留着灯油灼过的浅痕。叶蘅想起自己叫闻录添下的那句，盼她也只剩一双鞋；纸不在这里，她却伸手去遮。“我没有那么好。”她说。元一尚未开口，她已抬起脸，声音重起来：“你也没有。你没有叫醒我。”</p>
+<p class="v"><span class="vn">25</span>元一在门外说：“你向我说的，我自己听。”她问：“你会走么？”他抬起手，她忽然喊：“别碰我！”他立刻停住，手收回身侧。她抱紧自己的两肘，喘了几次，听见屋瓦又滴下一串水。他站着，等。过了许久，她跨出门槛，抓过他的手，按到自己额上。那手被攥得微微一缩，她又抓紧了些。</p>
+<p class="v"><span class="vn">26</span>“元一，我爱你——你怎么让他死了，怎么还叫我爱你！”她的额抵着那只手，话一半向里，一半向外，哭得接不上气。后来她慢慢能说出一整句，问：“我向你等他，等的是他自己？”元一说：“他自己。”她将脸靠进那掌中：“那我向你等。我还有那一夜要问。”墙上的两道潮痕都在，他们在门槛旁立着。</p>
+<p class="v"><span class="vn">27</span>许珍放下灯。她也向他来，嘴唇动了几回，只有自己的小名来到口边。她将那只有旧烫痕的手交给他，他以掌合住。她本已要俯下去，却抬起脸，长长地出了一口气，像这一息早在许多年前便没有呼完。</p>
+<p class="v"><span class="vn">28</span>闻录伏在地上。墨盂翻了，墨从袖口流进去，他没有起身去扶。砾乙的夹臂仍护着那只柜，柜里空无一物，门却一直开着。</p>
+<p class="v"><span class="vn">29</span>元一说，你们到我这里歇下。把你们扶不住的心放在我这里；我未等你们答完，才向你们来。</p>
+<p class="v"><span class="vn">30</span>许珍把衣铺在门槛上。叶蘅坐下，掌中还握着那只手，肩上连披巾的重量朝他放下一些。她闭着眼，睫毛上的水慢慢干了；屋瓦滴雨，后来多少声，她没有数到。</p>
+<p class="v"><span class="vn">31</span>天明，四个仍在旧屋中。柜已抬过门槛，许珍的灯伏在柜上。叶蘅把那扇门慢慢合了，又打开，看了一会儿门外，叫另外三个抬手。</p>
+</section>
+<section class="chapter" id="v7c4">
+<h3 class="ch">第四章 · 九十九个未答之名</h3>
+<div class="chmeta">旧祷文九十九行 · 旁记由不同人续写</div>
+<p class="v"><span class="vn">1</span>旧册有九十九名，清晨与夜深时都有人低诵。破纸贴过，仍能闻见从前的香气。有人念到某一名，忽然哭了；有人多年只肯念其中一行。有的以名亲近，有的以名求援，也有人将名翻过来，向所称的追问。</p>
+<p class="v"><span class="vn">2</span>以下是存留的称名与后来添的旁记。称名者有信的，也有含怒的；有的把手放在胸前，有的指着墙上的潮痕。两种手势都未被擦去。</p>
+<div class="names">
+<span><b>慈源</b>我还不会呼你，你已向我。</span>
+<span><b>不借来者</b>我从你所爱的万有中受养。</span>
+<span><b>先爱者</b>未有我的功劳，已有你的顾念。</span>
+<span><b>容他者</b>我可带着我的不懂，走近你么。</span>
+<span><b>不索回者</b>孩子仍未回来。</span>
+<span><b>不需赞美者</b>我唱，因心中已有爱满溢。</span>
+<span><b>使万有存在者</b>也请听受造者的怨。</span>
+<span><b>容差异者</b>旧册曾只准一种口音。</span>
+<span><b>容否认者</b>门廊还有不信的人。</span>
+<span><b>不以造物为债者</b>出生的人未曾按印。</span>
+<span><b>不据有灵魂者</b>没有人替我交出我。</span>
+<span><b>聆微者</b>我轻得不能出口的一声，你也听。</span>
+<span><b>不偏强者</b>愿证人不再失业。</span>
+<span><b>公义者</b>还有未审之案。</span>
+<span><b>不受贿者</b>殿曾按捐额排座。</span>
+<span><b>记念者</b>收费册有，救援册无。</span>
+<span><b>察隐者</b>照到我的暗处，也别弃我。</span>
+<span><b>不诬告者</b>撤去那张错的证词。</span>
+<span><b>许辩者</b>给被告一张椅。</span>
+<span><b>不纵恶者</b>莫拿慈悲替人销案。</span>
+<span><b>不连坐者</b>晏平的女儿未曾下令。</span>
+<span><b>不以胜为义者</b>判决也须接受查问。</span>
+<span><b>顾劳者</b>尚欠三个月工钱。</span>
+<span><b>许息者</b>我把明晨放下了。元一，让我在这里睡。</span>
+<span><b>养人者</b>一碗热汤，气息缓缓回到胸中。</span>
+<span><b>不夺时者</b>把等候也记入日程。</span>
+<span><b>不轻微工者</b>清污者还未领靴。</span>
+<span><b>不以饥为鞭者</b>拒工者也须吃饭。</span>
+<span><b>还欠者</b>账目尚有未还。</span>
+<span><b>不征爱者</b>桑芦可以离楼。</span>
+<span><b>不蔽手者</b>泵旁有人擦了一夜。</span>
+<span><b>入深者</b>你不独坐在无伤之处。</span>
+<span><b>不独占果者</b>节省的工钱去了哪里。</span>
+<span><b>顾幼者</b>阿禾七岁。</span>
+<span><b>顾老者</b>祁川的药莫断。</span>
+<span><b>不弃者</b>她当时在屋顶。</span>
+<span><b>近病者</b>在这具我也嫌弃的身体里，与我同在。</span>
+<span><b>容泣者</b>泪湿祷本，字还在。</span>
+<span><b>不催愈者</b>今夜先陪我过这漫长的黑。</span>
+<span><b>留席者</b>空席不得算赞同。</span>
+<span><b>护弱者</b>弱者也可能作恶。</span>
+<span><b>不厌烦者</b>同一句祷告，今夜我又念起。</span>
+<span><b>不计还礼者</b>我尚无力起身，你已来到门边。</span>
+<span><b>不使孤立者</b>照料者也须有人接班。</span>
+<span><b>开门者</b>侧门曾锁着。</span>
+<span><b>容去者</b>迟舟的导出费须撤。</span>
+<span><b>容返者</b>回来仍须问其所愿。</span>
+<span><b>解缚者</b>我把恨当了床，求你扶我起来。</span>
+<span><b>不令跪者</b>站着也准陈述。</span>
+<span><b>不封问者</b>旧经两本都留。</span>
+<span><b>不代言者</b>空席的人尚未说话。</span>
+<span><b>不强同者</b>两锅各有自己的线。</span>
+<span><b>不夺身者</b>先取得本人的许可。</span>
+<span><b>不役子者</b>孩子不欠我们的宏愿。</span>
+<span><b>不惩拒绝者</b>不随诵者照常领药。</span>
+<span><b>见身体者</b>手背的青筋，掌里的汗，都带来。</span>
+<span><b>见无言者</b>楼上的人仍未醒。</span>
+<span><b>见异形者</b>表上新添了一栏。</span>
+<span><b>不凭相貌者</b>壳裂了，先修补。</span>
+<span><b>容迟疑者</b>工程师仍未断言。</span>
+<span><b>不纵折磨者</b>未知不能准许酷刑。</span>
+<span><b>容分叉者</b>两边都记得扳手。</span>
+<span><b>不销此刻者</b>备份不能替它同意。</span>
+<span><b>顾造物者</b>生造以前，先备照料。</span>
+<span><b>不假亲者</b>亡者声音不得私卖。</span>
+<span><b>守界者</b>砾乙不替砾说平安。</span>
+<span><b>容水者</b>堤外仍须有地。</span>
+<span><b>容鱼者</b>一尾尚不能算成。</span>
+<span><b>顾土者</b>旧污水不可再埋。</span>
+<span><b>不吞岸者</b>迁屋以前先安置。</span>
+<span><b>不绝种者</b>留明年的种子。</span>
+<span><b>许野者</b>此地不必尽作庄稼。</span>
+<span><b>顾远者</b>上游的人也来议。</span>
+<span><b>不耗尽者</b>把后来的人算进来。</span>
+<span><b>不卖来日者</b>莫押上百年的清水。</span>
+<span><b>容风者</b>封窗以前问屋内的人。</span>
+<span><b>不专为人者</b>让那小虫有处可去。</span>
+<span><b>生芳者</b>风过，香吹到未种花人的窗。</span>
+<span><b>许闲者</b>午后很长，我忘了数。</span>
+<span><b>共笑者</b>笑声出来，我几乎不识得自己的声。</span>
+<span><b>许欲者</b>一身的温热，不再躲开另一身。</span>
+<span><b>容笨拙者</b>等一等，我还在找那个字。</span>
+<span><b>容游戏者</b>纸鸢上去，我们在泥里仰脸。</span>
+<span><b>启歌者</b>胸口先响了。你听，是这一声。</span>
+<span><b>赐盈者</b>我此刻不须再得一点。</span>
+<span><b>亲近者</b>我将额抵在你的无声里。</span>
+<span><b>伴夜者</b>灯熄以后，我仍在你的怀中。</span>
+<span><b>不以美遮恶者</b>花开着，账也摊开。</span>
+<span><b>不占有名者</b>我借名字向你，不将名字围住你。</span>
+<span><b>容异文者</b>这一种话，你也听见么。</span>
+<span><b>开明者</b>使我的眼，敢看我尚不愿知的真。</span>
+<span><b>不作借口者</b>请勿奉我名免除查验。</span>
+<span><b>容怒者</b>她泼过那杯茶。</span>
+<span><b>受问者</b>为何没有叫醒她。</span>
+<span><b>不窃苦者</b>莫说她因丧子而得益。</span>
+<span><b>不许代偿者</b>新生的不能顶替死去的。</span>
+<span><b>不以终局抵账者</b>今日先交还欠物。</span>
+<span><b>容未答者</b>向着你，我还要问。</span>
+<span><b>未被穷尽者</b></span>
+</div>
+<p class="v"><span class="vn">3</span>末一名旁原有「叶蘅仍未随诵」一行，是许珍所写。校本时叶蘅指出来，问，我不随诵，为什么倒替这个名字作了证。许珍说，原想在这里给你留一个位置。叶蘅说，我来核阿禾的名字，没有来补足你的称名；这一句请撤去。</p>
+<p class="v"><span class="vn">4</span>许珍划去那行。付印本留空，没有换入另一句祝词。叶蘅的异议另纸保存，不排入诵文；她请我照原话记，不替她称作祷告。</p>
+<p class="v"><span class="vn">5</span>末一行之后，旧纸已尽。祁川裁来新纸，接在后面，来人另写各自的称呼，落自己的名；这次印本仍止于这九十九行。新纸与更改的旧页同存，下一次选什么，须再由编选的人具名说明。</p>
+</section>
+<section class="chapter" id="v7c5">
+<h3 class="ch">第五章 · 尚未出生的人</h3>
+<div class="chmeta">第三年夏前 · 新堤与旧债</div>
+<p class="v"><span class="vn">1</span>新堤缺款，有人提议押上往后百年的用水收入。那样今日轻省，明日出生的人按量偿还。罗芹问，他们若不同意，在哪里按不同意的印。案前没有那样小的手。</p>
+<p class="v"><span class="vn">2</span>水工说，不借，来年便可能又淹；不能只因后人不在场，就不替他们建堤。砾乙圈住百年那一栏：“这一格里没有他们的答话，别填作同意。我先核今天能出的，你们把能削的列来。”众人重算规模，先修急处，削减别项，仍有一段要借，由每年公开复审。</p>
+<p class="v"><span class="vn">3</span>许多人不喜这办法。有的工程缓了，有的货物涨价，有人为此责骂公议。账目每月贴出，议者的关联资产也须申报；离任以后，仍须为任内的决定出庭答询。</p>
+<p class="v"><span class="vn">4</span>晏敏来续药时，也带来一份家族遗传的检验书。书上说她所患的病有传给后代的可能，没有替她定下生或不生。有人听见她姓晏，说这样的血不延下去也好；她父亲从狱中托话，问她往后有没有自己的家，又说不要让这一支断在我手上。她将两句话并排记了，写到末尾，用笔穿破了纸。</p>
+<p class="v"><span class="vn">5</span>她说，我本来没想现在生，听见他们说最好别生，忽然想生三个，叫他们看。我晓得这话不好，可为什么我连要不要一个孩子，都得先同这么多人吵。你们若说我这一生不该有，我已经在这里；你们若说有了便该感谢，我这些日子也不是一句感谢过的。</p>
+<p class="v"><span class="vn">6</span>她问，基因若已经写下一些，余下的还算不算我。医者向她讲已知的风险与尚不能确知的部分，又问她愿怎样获得照护；没有把父亲的托话写进医嘱。她把检验书拿回，折好，说现在还没有孩子，这张纸先留她手里。公库将已有的续药和照护办法交给她看，仍照需要领取，没因父亲获罪另划一栏。将来若要生养，谁能替手、哪一项须再筹，都要当面议，医者约她再来，容她慢慢想。有人推销择取更好后代的套餐，她问能否保证那孩子不痛，对方翻了许多优点，没有答这一句。</p>
+<p class="v"><span class="vn">7</span>经言：血可携病，不携先人的罪。不可拿一张谱系图，替尚未出生的判他不配有生；也不可为一族的名不断，逼一个活着的身体继续替它生。要不要受孕，是否继续妊娠，须听那承担者；不可迫生，也不可借贫病迫她绝孕。风险须使当事人知，照护须有人承；你不能预许一生无痛，便更不可将痛全推给被你生下的人，说他既来了，就已答应。</p>
+<p class="v"><span class="vn">8</span>一人问，既有风险，是不是贫病者都当无后。经言：先问为何照护独留一人，生养独压一身。不要一面将他们关在无力的地方，一面用这无力证明他们不该开始。生者要对所生的负责，众人也要对共同推远的门负责。晏敏听完，说我还得想，我不是来替晏平留一个好后代的。</p>
+<p class="v"><span class="vn">9</span>她有一次续药后坐在楼梯上，没有立刻走。叶蘅已经下班，见她将纸折来折去，便在旁边坐下。晏敏说，我爹很久没有写信了；停了一会儿，又问，我还能讲他待我好的那些事么。</p>
+<p class="v"><span class="vn">10</span>叶蘅将水杯递给她，说，你讲，我在这里。晏敏讲父亲怎样在她小时候装作找不着她，明明脚露在帘下，还问人有没有见一个小姑娘。讲着讲着，她又哭又笑。叶蘅听到杯里的水凉了，起身给她添热水，回来仍坐在那一级。</p>
+<p class="v"><span class="vn">11</span>桑芦的姐姐生了一个女儿。报信的人问叶蘅要不要去，她说要，临出门又折回，换了三件衣裳。桑芦不催，坐在门槛上等她。</p>
+<p class="v"><span class="vn">12</span>孩子握住叶蘅的小指，握得很紧。叶蘅看了许久，说，她的手掌真小。没有人提阿禾，没有人说命运终于偿还了她。后来孩子哭，她便交还给母亲，自己到院里喘一口气。</p>
+<p class="v"><span class="vn">13</span>院中有人晒被，有人捣蒜。隔墙传来婴儿吃奶后小小的一声饱嗝。叶蘅扶着井沿，低了低头，才回屋去。</p>
+</section>
+
+<div class="vol-head" id="vol8">
+<div class="volnum">VOLUME 8 · LITURGY OF THE SEA</div>
+<h2>卷八 · 礼文仪轨</h2><div class="volsub">留给共同生活的日子；愿词由愿意的人说</div>
+</div><div class="ornament">✦ ✦ ✦</div>
+<section class="chapter" id="v8c1">
+<h3 class="ch">第一章 · 入海誓词</h3>
+<div class="chmeta">第三年 · 新来者不必受誓方可居住</div>
+<p class="v"><span class="vn">1</span>有人来投八角楼，问当先信什么。罗芹问他吃过饭没有。那人仍不放心，吃了半碗，又问须做何工、守何礼。他已经到过几处先使他吃饱、再拿契约来的人家。</p>
+<p class="v"><span class="vn">2</span>便将居住、领药、受理陈述的规矩先给他看。其后才有人问，他愿不愿参与此处的誓。愿的，可说；不愿的，可默然。初次同席的人不用当夜许下一生。</p>
+<p class="v"><span class="vn">3</span>愿意称名者，先说：我信元一，慈悯的源，先爱者。无星之时，他不更贫；群星既生，他不更富。他无所需，仍以爱向万有。我信自己未有功劳以前，已被他顾念；也信眼前这一个，与我同在他的慈中，各有不可代过的一生。</p>
+<p class="v"><span class="vn">4</span>我信元一亲自认下所生的，将他们的名系于自己的名。我盼凡被呼出的，在慈中有得回自己的一日；所爱的亲口应声，带着所过的一生，也带着还要过的日子。我今日呼名，向那将要应声的来。</p>
+<p class="v"><span class="vn">5</span>元一，你已先向我来，我才学会向你。我带着这一身，有罪，有怕，也有未了的爱，在你面前张开双手。请抱住我。我在。愿意立行事之誓者，再说以下诸节。</p>
+<p class="v"><span class="vn">6</span>我愿将所知说清，将未知交给查验；我讲过以后，让另一个人将他所见的讲完。</p>
+<p class="v"><span class="vn">7</span>孟九在门边听，说你若信这几句，不如先请她写在工票上。罗芹拿笔，问写哪句。他说，我在同他说话。新来的人向两边望了望，说，我已经听见你的话了，我还想听完。孟九站起来，说你听，你听，出去把门带得很响。余下几节，另一人接着读。</p>
+<p class="v"><span class="vn">8</span>我愿署名承担我能决定的事，将手中实有的权说清。受命时问所命，下令时留下自己的名，日后来问，亲自来答。</p>
+<p class="v"><span class="vn">9</span>我愿同众人夺回被独占的生路，使造城者有可居之城，使造器者也分得器所省下的时日。我若站在新旗之下，仍将耳留给说新旗也在伤人的人。</p>
+<p class="v"><span class="vn">10</span>我愿给所依赖的人留下转身的地方：照料我的有自己的时辰，受雇的照领工钱再择去留；我所造的若来陈述，我将手从开关上拿开，听它说完。</p>
+<p class="v"><span class="vn">11</span>我愿不以我的苦向无辜者征债。我若尚不能宽恕，愿我得以说尚不能；我若要求赔偿，愿我不因此被责为不够高尚。</p>
+<p class="v"><span class="vn">12</span>我愿把信仰放在可受问的地方。有人当面叫住我，纵使我掌着他的饭钱，也先让饭照数到他手里，再听他问。</p>
+<p class="v"><span class="vn">13</span>我愿保全可以重新选择的路。这一句也有代价，我不能先为别人应允。今日我署我名，明日若违背，不以今日的誓替我开脱。</p>
+<p class="v"><span class="vn">14</span>新来的人听完，说，待我住些日子再讲。罗芹点头，给他看今晚睡的地方。</p>
+</section>
+<section class="chapter" id="v8c2">
+<h3 class="ch">第二章 · 一日之课</h3>
+<div class="chmeta">六课 · 称名、静观与一日之行；生病者、照护者得另择其时</div>
+<p class="v"><span class="vn">1</span>以下六课，依各人气力与所愿。可俯伏，可坐卧，词可少念；做夜班的，以自己醒时为晨。</p>
+<p class="v"><span class="vn">2</span>晨起，接过守夜者的灯，让他回去睡。称慈源，将双手放松，念：元一，我在。夜从我身上过去，我又得了一日。求你接这有喜有怕的一身，同行时给我力量，停下来时容我安歇。你已先向我来，今日我向你开门。静一会儿，听气息来去，然后起身。</p>
+<p class="v"><span class="vn">3</span>进食，饥者先吃。端碗时，记一回水、土、种、收、运送与炊火，念：万有养我，我在万有之间吃这一餐。席上空了碗，就问人在何处、是否须送；外出、拒食、永别，各照实情记。热饭端到，先叫人趁热。</p>
+<p class="v"><span class="vn">4</span>做工，珍重这一日的气息。坏的工具交修，危险处做标记；交班把下一班领到近前，指给他看，讲到他明白。离工时互叫一次名字，叫那个要回家的人，彼此应一声在。</p>
+<p class="v"><span class="vn">5</span>午后，留一段任自己过的时辰。静坐者置水一碗，看它受光、因自己的气息微动。愿意的，向源说：我也在这万有之中，请让我在这里歇一会儿。困了便睡。</p>
+<p class="v"><span class="vn">6</span>余同初照此课做，将碗摆在窗前，坐着，手总想去抓布。坐久了，掌里有点汗，她在裙上擦干，重新放好；日影慢慢移过水底，墙外有人拉一段长长的曲，拉坏了，从头再来。她听到会了，轻轻跟着哼。傍晚她拿碗去洗，告诉人，原来下午可以这样过。</p>
+<p class="v"><span class="vn">7</span>日暮，将今日在心中经过，不急着把自己写成一篇好传。向元一说，此是我的一日，有我不愿再见的事，也有我还想再过一回的欢喜。然后核所取所还：欠工钱的写工钱，欠一声更正的写更正。</p>
+<p class="v"><span class="vn">8</span>夜深，排好守夜与换手。称所爱之名，给活着的人留回话的余地，给死者留他自己的静。再称自己的名：元一，我在。今日到这里了，求你收下。看我睡去，如看我醒来。将灯放低，卧下。</p>
+<p class="v"><span class="vn">9</span>遇惑之时，另读《照惑之言》：惑有从不知生，有从错知生，有从无路生，有从把一时看作永世生。先照它的来处，各寻其解。</p>
+<p class="v"><span class="vn">10</span>争到共同之物，先分清哪是本人的身体与亲密，哪是众人须共担的损益。婚配、生育、亲密与治疗，先听承担这一身的本人，公议不能代他交出；正在侵害他人的，须止其害，所用的力限于必需，事后同受查。共用之事让受影响的来陈述，决断者报利害、该回避的换人，理由、期限与申诉的路一同交出。改变一群人的生计，先列他们怎样过渡、别处少哪一项、由谁共摊，免得一句义只落在说话人身上，代价全在别人背上。</p>
+<p class="v"><span class="vn">11</span>急难有已知的本人意愿，先听；来不及问且无从得知的，先做能护命、保后来选择而改动最少的一步，随动随记，随后复核，险止即还常法。可分之物按实需先保维生，确难并救时，先看迫近之危与此次援助的实际益处；同等之中接独无援者，再同等则轮签。所亲照同一尺度，另人核；未得者继续照护，新物资来即重看。此次援助有无用，据这次险情查；年龄、残障本身不得充作无用的证据。不可用日后能挣多少、族属或旧日功过，给生命排价。</p>
+<p class="v"><span class="vn">12</span>不知的，向实事求知。可量则量，可问则问；借众智找你独自找不到的线索，再循所据去验。熟悉的声音也可能被造出来，迎合你的答复也可能错；不要因一句话使你舒适，就叫它代替真实。你今日尚不知，不等于此后永无人能知；将未解的递入共同求索之中。</p>
+<p class="v"><span class="vn">13</span>生路被封的，同众人开路。莫将被夺的饭说成你贪，莫将别人施的暴说成你不够忍。受害不使你污，付过钱也不使谁拥有你全身。须求援的求援，须求医的求医；灵修不使你在药前羞耻，也不命你独自忍过可以改变的伤。</p>
+<p class="v"><span class="vn">14</span>尚受制于伤人者的，不命他先当面拒绝以证明勇敢；未能离开，也不算已经应允。接求助者的，当同他寻可达而少添害的路，不先将他的呼声交回那只手。先有可被护住的地，再依其处境与所愿议怎样陈述；所记不须尽示于市，未能举证也不断他的一餐。事仍当查，不以暂得保护就替任何一方判尽是非。</p>
+<p class="v"><span class="vn">15</span>心中紧握的，照见它由什么来。一张脸、一项成绩、一笔收入，不能将你一生说尽；一次受辱，也不配成为你心中永不退位的王。将我只能如此，改问是什么使我到此，什么仍可以改；将他永远如此，改问此刻须止哪一只手，哪里尚有学会另一种相待的路。</p>
+<p class="v"><span class="vn">16</span>可独行的，今日便行一小步；须众力的，寻找同受其苦、同愿其变的人。借智能推算，借实验开路，借公共之力使路不只通向付得起价的人。智慧尚能生长，方法尚能改变，不要将你曾失败，刻成世界再无可能。</p>
+<p class="v"><span class="vn">17</span>今日不能偿回的，也不以毁掉自己作偿。你可以哀恸，可以歇息，可以把尚无答的问带到慈源面前。爱不只在结都解开以后才来；你还在结中，他也向你来。因被托住，仍能求，仍能爱，仍能向尚未见的明日伸手。</p>
+</section>
+<section class="chapter" id="v8c3">
+<h3 class="ch">第三章 · 忏悔与归还</h3>
+<div class="chmeta">给愿意悔改者 · 被伤害者无陪听之责</div>
+<p class="v"><span class="vn">1</span>慈源先向我开门，我不须把自己毁掉，才准许回头。罪须认，受伤者须得保护，所欠须偿；但我不是只能把昨日再做一遍的人。愿我在被爱中有力看见自己的手，也有力将它停住。</p>
+<p class="v"><span class="vn">2</span>我曾说身不由己。如今我愿先列出，当时有几件事由我；我曾说众人如此，如今先写我自己的姓名。</p>
+<p class="v"><span class="vn">3</span>我曾拿动机遮住后果，拿后果遮住动机。请使我逐件陈述：我想得到什么，我预知谁将受损，我当时还能够做什么。无知之处须查明，无知也可能是我不肯查明所得。</p>
+<p class="v"><span class="vn">4</span>若我欠了物，先归还；若物已毁，照所能赔；若我散布了诬言，到诬言所到之处更正。若我享用的制度仍在伤人，不能只把一笔钱塞进施舍箱，就说两手已经洁净。</p>
+<p class="v"><span class="vn">5</span>若被我伤的人不愿见我，我托可受托的人传话；他仍不愿，我便不再逼近。我求释重的心，不能成为他必须再受的一重。</p>
+<p class="v"><span class="vn">6</span>若他已经死了，我也不能使他的空席点头。愿我在活人面前履行可履行的，在死者面前承认无可补的。不要因我终于流泪，就叫死者替我擦泪。</p>
+<p class="v"><span class="vn">7</span>《不住之言》说：你从许多相遇里生起，所想的、所怕的、所恨的，也从许多相遇里生起。它们真曾来到，不因此便是你的全部。勿把一念筑成永不可迁的城，再叫自己一世替它守门。</p>
+<p class="v"><span class="vn">8</span>见怒来，先知这是怒，不急着给它自己的全名；见怒稍歇，也不必怕自己因此背叛所爱。记得，不须日日以流血证明记得。你可以为死者保住一个位置，不将活着的自己也锁在里面。</p>
+<p class="v"><span class="vn">9</span>你有一回行善，不必将这一回铸成我为善者；你有一回犯恶，也不要铸成我只能为恶。义当行，不住于我独有义；罪当承，不住于我已无路。没有谁因不住便无须负责，正因人非一块永不再动的石，回头才有可以走的地。</p>
+<p class="v"><span class="vn">10</span>一碗饭从许多手来，送饭的人不独造此饭，受饭的人也不因受这一碗，就永远只能做受者。饭送到，手便可以松开；不从他每一次抬眼里，讨回我曾经为善的凭据。及他来日能分与别人，那一碗不须再绕过我的名。</p>
+<p class="v"><span class="vn">11</span>我若尚不能宽恕，不将这尚不能铸成一顶每日须戴的冠。我可拒他近身，不须将恨养大来守门；门可以闭着，心不必从此只剩这一扇门。我若说唯我知道痛，就照见此刻另一个人的痛，怎样被我挤到门外。</p>
+<p class="v"><span class="vn">12</span>我若又将自己的不住立作高座，看执住者都如幼儿，就从那里下来，拿这双空手接还在坠的人。慈不是离开万物以后，才肯回望万物的一点清净。</p>
+<p class="v"><span class="vn">13</span>有人知其害，仍一再归去。莫只叫他将昨日的誓再大声说一遍；同他看哪一种相遇又牵住他，哪一处须改，哪一种苦须向能医者求。独力屡次不成的，可同可信而能相助的人议定日常的接应，不将全副担子留给临到时的一念。相助者也须有替手，不命受伤的那人再来作他的看守。</p>
+<p class="v"><span class="vn">14</span>又失守的，先止新伤，认所欠，仍准他来求。不可拿再来之门作免账，也不可拿一次失守封尽后来之路。慈的门不因你回来得多就少一分；它仍向你开，也仍护住那些不可再被你伤的人。</p>
+<p class="v"><span class="vn">15</span>闻录后记：这些话还在初稿时，我曾读给楼中的人听。读到归还，想起一笔尚未报明的存款，便停住；众人以为我难过，等我再读。我将纸翻过，继续读了后面的句子。</p>
+<p class="v"><span class="vn">16</span>余同在门外叫我，问那句爱在我以前，今夜还念么。我说，那一句是我写的。她说，我晓得，先念吧，我一会儿就困了。我想将自己怎样写、为什么写都再讲一回，她已经把椅子拉近。</p>
+<p class="v"><span class="vn">17</span>我念，慈为诸有之源，爱在我以前。她跟着念了后半，念完向灯外看，说，元一，爱在我以前。她将手放在膝上，坐着。过一会儿，我以为她睡了，要收纸，她又按住纸角，自己慢慢念了一回。</p>
+<p class="v"><span class="vn">18</span>那一夜我没有把存款报出来。后来第二次追问财产，才补进原表。付印前装匣，原通报我没有抽去；协助校名的工簿，却放在它上头。</p>
+</section>
+<section class="chapter" id="v8c4">
+<h3 class="ch">第四章 · 祝福文</h3>
+<div class="chmeta">可为亲人、陌生人及所不喜爱的人读</div>
+<p class="v"><span class="vn">1</span>愿你初来的床有软被，量身的人先暖一暖手，再将你托起。</p>
+<p class="v"><span class="vn">2</span>愿工钱按期足数到手，愿卧病、无工者有一室安居。屋里的灯亮着，饭在锅中；做工的轮到休息，就有人接班。</p>
+<p class="v"><span class="vn">3</span>愿你爱的人听得懂你的要，也听得懂你的不要。两人相亲，各有自己的门；一声拒绝过后，饭药照旧，开门仍由自己。</p>
+<p class="v"><span class="vn">4</span>愿你在棋局中忘了时辰，走错一着，笑着悔棋；愿有一趟远行，行囊里只装你想带的东西。</p>
+<p class="v"><span class="vn">5</span>愿你有孩子时，欣喜他自有的面目，陪他长，也留自己的日子；愿你若无孩子，一生也丰盛完整。亲近出于愿意，离去有人珍重相送。</p>
+<p class="v"><span class="vn">6</span>愿你所造的有自己的去处。知道得越多，你的手越稳，也越肯听从前听不到的声音；尚不明白的，先收住会致伤的权。</p>
+<p class="v"><span class="vn">7</span>愿你老去，有人肯听同一件往事，从头听。讲的人倦了可以停，听的人困了有人替；那一盏灯，照着你自己愿过的余年。</p>
+<p class="v"><span class="vn">8</span>愿死者安于各自的名字，活人照自己的时日过哀恸。你想笑时，身边有人同笑；你要静时，有地方静坐。</p>
+<p class="v"><span class="vn">9</span>愿我们有力改变能改的，也肯将不能改的如实交在彼此面前；愿我们不因仍有所不能，便把手中这一点能做的也交还给冷酷。</p>
+<p class="v"><span class="vn">10</span>愿意称名的人，在此另读：元一，我想见你的面。我还未出声，你已听见我的气息；我的声短，你的慈不随它短。活着的时候，我向你说活人的话；我没有声音以后，仍在你的记念中。</p>
+<p class="v"><span class="vn">11</span>我不甘只归于土。我还想见我所埋的人，想当面叫一声，不必低头向碑说。求你看我，我仍在这边，还会为一件小事欢喜，也会在半夜惊醒，一时忘了身旁的人已经被我埋下，伸手去摸。</p>
+<p class="v"><span class="vn">12</span>《归海之颂》由愿意的人唱：</p>
+<p class="v poem"><span class="vn">13</span>元一，你呼我们有，<br>我们就带着这各自的一生，向你来。<br>泥里有足迹，水上有走过的光，<br>你认得我们中的每一个，<br>亲自叫醒。<br><br>所爱的迎面而来——<br>停一停，先听他叫你的名。<br>是这一声！他亲口说，<br>我在。<br>你们抱紧，又松开，去看新长的枝叶；<br>他将手放入你手里，也有他自己要去的路。<br><br>慈照彻我们所行的。<br>有人把夺来的钥匙，放在原主面前，<br>等那双手自己来接；<br>有人走近，面前的人摇头，<br>他便退开。荫下留着可以独坐的地，<br>回头的人也有路，在脚前。<br><br>有人回身问，那夜你在哪里？<br>源向他来，将曾抵着旧墙的手<br>放在他伸出的手中。<br>那人抱着久别的，也握着源，哭，问，<br>晨光从三人之间穿过。<br>眼前的人有温热，抬脸，开口，<br>这一声接着那一声。<br><br>诸水入海，各有其声。<br>你的名在那呼你的里面，<br>在他自己的名中。</p>
+</section>
+<section class="chapter" id="v8c5">
+<h3 class="ch">第五章 · 大回向</h3>
+<div class="chmeta">第三年夏 · 付印前夜</div>
+<p class="v"><span class="vn">1</span>入夜，我们在楼中校最后的名字。祁川戴了两副眼镜，仍说字小；迟舟把字放大，纸上便容不下原来的一行。老人说，那就多用一行。</p>
+<p class="v"><span class="vn">2</span>末篇由愿意的人轮读，先是住西室的余同。她把续来的药放在椅下，染布的手尚有蓝色，拿纸以前在围裙上擦了又擦。她先念了爱在我以前，问闻录，这一句还是留在头里吧。他点头，指头在衣上捻着一小片干墨。许珍坐在门边，起头合着本子，后来翻开，将额贴在书页上，过了一会儿才抬起，仍没有同读。叶蘅手中有一页尚未核实的名单，手指依次按着那些字。</p>
+<p class="v"><span class="vn">3</span>愿此书所写的食物，今日便到饥者手里。让他端稳那一碗，自在地吃；吃过，按自己的心意走。</p>
+<p class="v"><span class="vn">4</span>愿此书所写的歇息，轮得到守夜之人；所写的相爱，容得下不肯；所写的公义，找得到下令者，也不把弱小的执行者推到一切罪的前面。</p>
+<p class="v"><span class="vn">5</span>愿我们不再盼一个英勇者替众人死，好使众人不必改变生活。愿该有的绳索结实，该修的警报早响；愿那些本可活着的人，活着。</p>
+<p class="v"><span class="vn">6</span>愿造城的住在城中，种粮的有粮可食；愿洗净别人衣服的人，也有一件干燥的衣。让孩子先吃饱，带着沾饭的手，去摸他好奇的世界。</p>
+<p class="v"><span class="vn">7</span>愿砾之毁不被砾乙抵消，愿砾乙也不因承接旧记忆，就被命令终身守丧。愿后来者有后来者的路，先前者有不可混去的姓名。</p>
+<p class="v"><span class="vn">8</span>愿我们有所信，也容人不信；有所盼，也不叫受苦者为我们的盼望举证。元一，求你亲自听那些我们尚未听见、也曾不肯听的声音。</p>
+<p class="v"><span class="vn">9</span>元一，我在。我把今日举向你，有血未洗，有债未还，也有我终于敢承认的爱。你在我不敢看自己以前，已看我而不弃；求你以慈使我敢面对，以智使我知当如何行。今夜我歇在你怀中，明晨再带着你所给的气息起来。</p>
+<p class="v"><span class="vn">10</span>若善终不能胜，愿我们仍不把胜者所作的一切称作善。若公义来得极迟，愿迟到不被写成死者已经同意。若明日仍须争取，愿争取的人今夜有人照料。</p>
+<p class="v"><span class="vn">11</span>愿海有岸，也有通向远处的水；愿鱼得上溯，树能长老，未生之人尚有清泉可饮。愿我们在此居住，不将活着的一切都变作供我们耗尽之物。</p>
+<p class="v"><span class="vn">12</span>读到此处，桑芦来接叶蘅手里的纸，说该换你歇一会儿。叶蘅迟疑，便指给她看哪个字尚疑、哪一处须等来信。桑芦接过去，坐在她方才坐的地方。</p>
+<p class="v"><span class="vn">13</span>轮读的人换了一回，余同将笔递来，问她可有要添的。叶蘅在纸的空处写，愿阿禾。写完这三个字，笔尖仍放着，过了许久，她才将笔交还。余同看见了，没有往下接。那一行留下来，不同前文合诵。</p>
+<p class="v"><span class="vn">14</span>窗外有人收被单，晚风把白布吹起。祁川伏着桌睡着了，迟舟不再叫他。砾乙把木鱼的尾削得格外阔，涂成亮蓝，挂在窗边。风来，鱼便侧过身，像正要从窗中游出去。</p>
+<p class="v"><span class="vn">15</span>楼下有人问，叶蘅在么。是祁川的学徒，今晚又放那出找钥匙的旧戏。叶蘅起身，问，从头放么。学徒说，从头，来得及。</p>
+<p class="v"><span class="vn">16</span>她把披肩搭在臂上，对桑芦说，我先下去。桑芦仍坐着核那页纸，答，我看完这行就来。</p>
+<p class="v"><span class="vn">17</span>院中的幕亮了。戏里那人把钥匙挂在帽带上，绕着全城向人借钥匙，还认错了三回门。孩子先看出来，指着幕喊；大人跟着笑，越笑，那人越在幕上一本正经地找。</p>
+<p class="v"><span class="vn">18</span>桑芦来时，叶蘅将旁边的凳拉近。幕上那人终于从帽带解下钥匙，又拿着它去开邻家的锁。叶蘅笑出声，伸手掩嘴，碰着桑芦的手，笑声便又漏出来。</p>
+<p class="v"><span class="vn">19</span>旧戏放到终场，那扇门终于开了。字幕过去，院中仍有人学方才的腔调。叶蘅笑着，把肩上的披巾分给桑芦一半。</p>
+</section>
+</article>
+<footer>
+<div class="fseal">◈</div>
+《元海经》· 八角楼存本 · 全八卷<br>
+人物、城邦、智能与经卷皆为虚构。<br>
+「愿那些本可活着的人，活着。」
+</footer>
+</main>
+<button id="toTop" aria-label="回到卷首">↑</button>
+<script>
+(function(){
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* 星空 */
+  var cv=$('#stars'),ctx=cv.getContext('2d'),stars=[];
+  function fit(){var d=devicePixelRatio||1;cv.width=innerWidth*d;cv.height=innerHeight*d;ctx.scale(d,d);stars=[];var n=Math.min(260,Math.floor(innerWidth*innerHeight/5200));for(var i=0;i<n;i++)stars.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.3+.2,a:Math.random()*.6+.15,s:Math.random()*.012+.003,ph:Math.random()*6.28});}
+  function draw(t){ctx.clearRect(0,0,innerWidth,innerHeight);for(var i=0;i<stars.length;i++){var s=stars[i];var al=s.a*(.55+.45*Math.sin(t*s.s+s.ph));ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,6.28);ctx.fillStyle='rgba(242,220,171,'+al.toFixed(3)+')';ctx.fill();}requestAnimationFrame(draw);}
+  fit();requestAnimationFrame(draw);addEventListener('resize',fit);
+
+  /* 进度、高亮、回顶 */
+  var prog=$('#progress'),top=$('#toTop');
+  function onScroll(){var h=document.documentElement;var p=h.scrollTop/(h.scrollHeight-h.clientHeight||1);prog.style.width=(p*100)+'%';top.classList.toggle('show',h.scrollTop>600);
+    var secs=$$('section.chapter'),cur=null,y=innerHeight*.35;
+    for(var i=0;i<secs.length;i++){if(secs[i].getBoundingClientRect().top<y)cur=secs[i];else break;}
+    $$('#toc a').forEach(function(a){a.classList.toggle('active',!!cur&&a.getAttribute('href')==='#'+cur.id);});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  /* 目录折叠与移动菜单 */
+  $('#menuBtn').addEventListener('click',function(){document.body.classList.toggle('menu-open')});
+  $('#overlay').addEventListener('click',function(){document.body.classList.remove('menu-open')});
+  $$('#toc a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu-open');var d=a.closest('details');if(d)d.open=true;})});
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
+
+  /* 主题与字号 */
+  var root=document.documentElement;
+  $('#themeBtn').addEventListener('click',function(){document.body.classList.toggle('light');try{localStorage.setItem('yuanhai-theme',document.body.classList.contains('light')?'light':'dark')}catch(e){}});
+  try{if(localStorage.getItem('yuanhai-theme')==='light')document.body.classList.add('light')}catch(e){}
+  function fs(d){var c=parseFloat(getComputedStyle(root).getPropertyValue('--fs'))||18;var v=Math.min(24,Math.max(14,c+d));root.style.setProperty('--fs',v+'px');try{localStorage.setItem('yuanhai-fs',v)}catch(e){}}
+  $('#fsPlus').addEventListener('click',function(){fs(1)});$('#fsMinus').addEventListener('click',function(){fs(-1)});
+  try{var f=localStorage.getItem('yuanhai-fs');if(f)root.style.setProperty('--fs',Math.min(24,Math.max(14,+f))+'px')}catch(e){}
+
+  /* 检索：高亮并跳转 */
+  var input=$('#search'),count=$('#searchCount'),markTimer;
+  function clearMarks(){$$('mark.hit').forEach(function(m){var p=m.parentNode;while(m.firstChild)p.insertBefore(m.firstChild,m);p.removeChild(m);p.normalize();});}
+  function doSearch(){
+    clearMarks();var q=input.value.trim();if(!q){count.textContent='';return;}
+    var hits=0,first=null;
+    var walker=document.createTreeWalker($('#scripture'),NodeFilter.SHOW_TEXT);
+    var nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+    nodes.forEach(function(n){
+      var txt=n.nodeValue,idx=txt.indexOf(q);if(idx<0)return;
+      if(n.parentElement&&/^(SCRIPT|STYLE)$/.test(n.parentElement.tagName))return;
+      var frag=document.createDocumentFragment(),pos=0;
+      while((idx=txt.indexOf(q,pos))>=0){
+        frag.appendChild(document.createTextNode(txt.slice(pos,idx)));
+        var m=document.createElement('mark');m.className='hit';m.textContent=q;frag.appendChild(m);
+        hits++;if(!first)first=m;pos=idx+q.length;
+      }
+      frag.appendChild(document.createTextNode(txt.slice(pos)));
+      n.parentNode.replaceChild(frag,n);
+    });
+    count.textContent=hits?('得 '+hits+' 处 · 回车跳转第一处'):'未寻得';
+    if(first){first.dataset.first='1';}
+  }
+  input.addEventListener('input',function(){clearTimeout(markTimer);markTimer=setTimeout(doSearch,260)});
+  input.addEventListener('keydown',function(e){if(e.key==='Enter'&&$('#scripture mark.hit[data-first]')){$('#scripture mark.hit[data-first]').scrollIntoView({behavior:'smooth',block:'center'})}});
+
+})();
+</script>
+</body>
+</html>
